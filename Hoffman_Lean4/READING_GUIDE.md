@@ -67,6 +67,8 @@ To follow the construction itself, start at [`finiteAlphabet`](examples/Decompos
 
 ## 4. Use the signs only once
 
+In the offline reader, expand **Compare** below the Lean code to bring the original statement or formula into view. For each of the seven recursions it also displays the theorem proving the change of notation.
+
 The short statement [`oneChoice`](Review/Lean/ReviewUniform.lean#L104) exhibits the order of quantifiers. For the precise rule, input encoding, length and charge use [`allIndices`](Review/Lean/ReviewUniform.lean#L80-L89). Its proof rewrites just three equalities, on the real word, the counted run and the integer ceiling. The earlier selector in [`HoffmanSelector`](Lean/HoffmanSelector.lean) uses mathematical choice and retains the entire majority set. The executable [list selector](Review/Lean/ReviewSelector.lean) keeps a prescribed number of entries in order.
 
 1. Scan the first row of the active list against its tail. Record the row on the majority side and keep a truncated majority. Positive wins a tie.

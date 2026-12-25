@@ -86,7 +86,7 @@ details{border-top:1px solid var(--line);padding-bottom:3px}
  <div class="feedback"><span id="count" aria-live="polite"></span><button type="button" id="clear"></button></div></div>
  <div id="hits"></div>
 </aside>
-<article id="entry" aria-live="polite"></article>
+<article id="entry" aria-live="polite"><noscript>This local reader requires JavaScript. See THEOREM_INDEX.md for direct source links. 离线阅读页需要启用 JavaScript，也可浏览仓库的 THEOREM_INDEX.md。</noscript></article>
 </div>
 <footer id="foot"></footer>
 </main>
@@ -143,9 +143,26 @@ function highlight(s){
  return esc(base).replace(/\b(theorem|lemma|def|abbrev|structure|where|import|namespace|noncomputable|variable|end|section|private|open|by|let|have|suffices|obtain|refine|exact|apply|rw|rintro|intro|cases|induction|constructor|simp|only|simpa|unfold|congr|fun|match|with|if|then|else|from)\b/g,'<span class="kw">$1</span>').replace(/(∀|∃|↔|∧|∨|→|≤|≥|≠|∈|⊆|∑|∏)/g,'<span class="logic">$1</span>')+
   (cut<0?'':'<span class="comment">'+esc(s.slice(cut))+'</span>');
 }
+function excerpt(x,whole=false){
+ const lines=data.sources[x.path],first=whole?1:x.line,last=whole?lines.length:x.last;
+ return lines.slice(first-1,last).map((s,i)=>'<span class="line'+(whole&&i+first>=x.line&&i+first<=x.last?' focus':'')+'"><span class="ln">'+(first+i)+'</span>'+highlight(s)+'</span>').join('');
+}
+function comparison(n){
+ const bundle=data.comparisons.find(c=>c.includes(n));
+ if(!bundle) return '';
+ const labels=[tr('原版','Original'),tr('复核版','Reading edition'),tr('等式证明','Equality proof')];
+ const preview=bundle.length===3?tr('对照原定义、有限写法与等式证明','Compare the two definitions and their equality proof'):tr('对照原定理与复核版','Compare the original theorem and the reading edition');
+ const note=bundle.length===3?tr('等式说明两种写法的关系。整组迭代的参数、顺序与计数以 Lean 陈述为准。','The equality states exactly how the two formulas are related. Check the Lean type for the parameters, order and counts.'):tr('可直接查看两份声明。部分复核定理增加了推论或改变了表述，具体范围以各自的假设和结论为准。','Read the hypotheses and conclusions of each declaration. Some review theorems give additional consequences or use a different formulation.');
+ let html='<details id="compare"><summary>'+preview+'</summary><p class="detailsbody">'+note+'</p>';
+ bundle.forEach((name,i)=>{
+  if(name===n)return;
+  const x=T[name]||D[name];
+  html+='<div class="code"><div class="codehead"><span class="loc">'+labels[i]+' · '+esc(name)+'</span>'+btn(name,tr('转到此项','Open entry'))+'</div><pre tabindex="0">'+excerpt(x)+'</pre></div>';
+ });
+ return html+'</details>';
+}
 function source(n){
- const x=T[n]||D[n]||M[n],lines=data.sources[x.path],first=full?1:x.line,last=full?lines.length:x.last;
- const body=lines.slice(first-1,last).map((s,i)=>'<span class="line'+(full&&i+first>=x.line&&i+first<=x.last?' focus':'')+'"><span class="ln">'+(first+i)+'</span>'+highlight(s)+'</span>').join('');
+ const x=T[n]||D[n]||M[n],body=excerpt(x,full);
  $('code').innerHTML='<div class="codehead"><span class="loc">'+esc(x.path)+' · L'+x.line+'–'+x.last+'</span><button type="button" id="expand">'+(full?tr('只看声明','Declaration only'):tr('查看完整模块','Full module'))+'</button></div><pre tabindex="0">'+body+'</pre>';
  $('expand').hidden=Boolean(M[n]);$('expand').onclick=()=>{full=!full;source(n)};
  if(full){const h=$('code').querySelector('pre');h.scrollTop=Math.max(0,(x.line-3)*parseFloat(getComputedStyle(h).lineHeight))}
@@ -161,7 +178,7 @@ function render(){
  if(commentary[n])html+='<p class="context">'+tr(...commentary[n])+'</p>';
  if(t)html+='<div class="stats"><span><b>'+t.defs.length+'</b> '+tr('项陈述定义','statement definitions')+'</span><span><b>'+t.rec.length+'</b> '+tr('项原库自递归定义','original recursive definitions')+'</span><span>'+tr('公理','Axioms')+' · '+esc(t.axioms.join(', ')||tr('无','none'))+'</span></div>';
  if(!t&&x.kind==='matcher')html+='<p class="context">'+tr('Lean 生成的匹配辅助项。这里显示产生它的原始声明。','Lean generated this matcher. Its source declaration appears below.')+'</p>';
- html+='<div id="code" class="code"></div>';
+ html+='<div id="code" class="code"></div>'+comparison(n);
  if(t){
   html+=related(tr('陈述中用到的定义','Definitions in the statement'),t.defs,t.defs.length<=7,tr('含间接引用，不计证明体和外部库。','Includes indirect references. Excludes proofs and external libraries.'));
   html+=related(tr('最近的已审计定理','Nearest audited theorems'),t.prior,true,tr('沿声明的类型和证明追溯，跳过中间辅助项。','Follow the type and proof through intermediate helpers.'));
@@ -172,7 +189,8 @@ function render(){
   html+=related(tr('本模块的陈述定义','Statement definitions in this module'),x.definitions,true);
   html+=related(tr('直接导入的项目模块','Direct project imports'),x.imports,true);
  }else{
-  if(data.recursions[n])html+=related(tr('等价表达式','Equivalent formula'),[data.recursions[n]],true);
+  const pair=data.comparisons.find(c=>c.includes(n));
+  if(pair)html+=related(tr('等式证明','Equality proof'),[pair[2]],true);
   html+=related(tr('使用此定义的陈述','Statements using this definition'),x.uses,true);
  }
  if(t||D[n]){

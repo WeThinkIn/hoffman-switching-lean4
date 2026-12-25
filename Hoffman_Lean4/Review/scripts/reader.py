@@ -15,6 +15,34 @@ from build_indices import annotations
 from proof_data import P, inventory, modules, read_json, require
 
 
+def comparisons(names, defs, recursions):
+    """Group related source ranges. Check every bridge against its elaborated type."""
+    pairs = []
+    for original, bridge in recursions.items():
+        pairs.append([original, bridge.removesuffix("_eq"), bridge])
+    for original, version in [
+            ("Hoffman.Eff.bound", "Constants.bound"), ("Hoffman.Eff.majorant", "majorant"),
+            ("Hoffman.Alg.start", "Selector.start"), ("Hoffman.Alg.cut", "Selector.cut"),
+            ("Hoffman.Alg.finish", "Selector.finish"), ("Hoffman.Alg.run", "Selector.run"),
+            ("Hoffman.Alg.signs", "word"), ("FixedParameters.select", "fixedRun"),
+            ("FixedParameters.word", "fixedWord")]:
+        current = "HoffmanReview." + version
+        pairs.append([original, current, current + "_eq"])
+    for old, new, bridge in pairs:
+        require(old in defs and new in defs and {old, new} <= set(names[bridge]["defs"]),
+                f"Invalid formula comparison for {bridge}")
+    for old, new in [
+            ("HoffmanRoots.byRoots", "hoffman"), ("Hoffman.Eff.hoffman", "explicit"),
+            ("HoffmanExamples.allIndices", "allIndices"),
+            ("FixedParameters.linearSelector", "fixedExact"),
+            ("Decomposition.finiteAlphabet", "localInertia"),
+            ("Decomposition.onGrid", "gridInertia"), ("Hoffman.Five.tight", "optimum_vs_rule")]:
+        current = "HoffmanReview." + new
+        require(old in names and current in names, f"Missing comparison for {new}")
+        pairs.append([old, current])
+    return pairs
+
+
 def payload():
     labels = annotations()
     info = read_json(P / "verification/Declarations.json")
@@ -43,7 +71,8 @@ def payload():
                          "theorems": m["endpoints"],
                          "definitions": sorted(n for n, d in defs.items() if d["path"] == path)}
     return {"theorems": names, "definitions": defs, "sources": sources, "library": library,
-            "recursions": info["original_recursions"]}
+            "recursions": info["original_recursions"],
+            "comparisons": comparisons(names, defs, info["original_recursions"])}
 
 
 def rendered():

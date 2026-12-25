@@ -11,7 +11,7 @@ The original [mathematical library](../Lean/) and [applications](../examples/) a
 3. Follow [the proof from the decomposition](Lean/ReviewDerivation.lean#L18-L66). If the order of the quantifiers in the selection rule is the main question, read [`oneChoice`](Lean/ReviewUniform.lean#L104) first and [`allIndices`](Lean/ReviewUniform.lean#L80-L89) for the full bounds.
 4. Contrast [the selected signs and the optimum on the five-cycle](Lean/ReviewCycle.lean#L29-L44). This is a small example of the distinction between a uniform guarantee and attaining a minimum.
 
-Download [Reader.html](Reader.html) and open it locally for a searchable, bilingual view. It includes the complete sources of the 78 mathematical modules. Use a theorem's definition list to inspect what appears in its type. Its nearest audited theorems also use proof dependencies. Open a module to see intermediate lemmas and local imports. The page works offline with JavaScript enabled. Only the optional Zenodo link opens an external site.
+Download [Reader.html](Reader.html) and open it locally for a searchable, bilingual view. It includes the complete sources of the 78 mathematical modules. Expand **Compare** to read the corresponding original formula and its proof of equality on the same page. There are 16 such comparisons and seven pairs of theorem statements. Use a theorem's definition list to inspect what appears in its type. Its nearest audited theorems also use proof dependencies. Open a module to see intermediate lemmas and local imports. The page works offline with JavaScript enabled. Only the optional Zenodo link opens an external site.
 
 ## Where to go next
 
