@@ -72,7 +72,7 @@ The preprint byline is **ZhiPeng Liu, Jue Ding**. The [Zenodo record](https://ze
 
 > Jue Ding and ZhiPeng Liu. *Hoffman's switching problem for symmetric sign matrices*. Zenodo preprint, 24 December 2026. [doi:10.5281/zenodo.25594660](https://doi.org/10.5281/zenodo.25594660).
 
-The preprint describes the use of AI tools. Codex assisted with the review edition and verification tooling. Kernel checks concern the encoded claims. Mathematical interpretation, attribution and historical priority remain subjects for human review.
+The [formalization record](formalization.yaml) and [machine-readable source map](Hoffman_Lean4/metadata/source-correspondence.json) describe the source, verification scope and principal Lean declarations. The preprint describes the use of AI tools. Codex assisted with the review edition and verification tooling. Kernel checks concern the encoded claims. Mathematical interpretation, attribution and historical priority remain subjects for human review.
 
 ## License
 

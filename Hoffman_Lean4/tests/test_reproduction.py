@@ -109,6 +109,32 @@ class ReadingMaterial(unittest.TestCase):
             self.assertIn("https://zenodo.org/records/25594660", text)
             self.assertIn("10.5281/zenodo.25594660", text)
 
+    def test_source_correspondence(self):
+        record = read_json(P / "metadata/source-correspondence.json")
+        proof = record["formalization"]
+        self.assertEqual(record["paper"]["doi"], "10.5281/zenodo.25594660")
+        self.assertEqual(record["paper"]["location"], "https://zenodo.org/records/25594660")
+        self.assertEqual(record["archived_supplement"]["sha256"], digest(ARCHIVE))
+        self.assertEqual(ROOT / record["archived_supplement"]["location"], ARCHIVE)
+        self.assertEqual(proof["license"], "Apache-2.0")
+        self.assertEqual(proof["toolchain"], (ROOT / "lean-toolchain").read_text().strip())
+        self.assertEqual(proof["mathlib"], read_pins()[0]["commit"])
+        self.assertEqual(proof["root"], "ReviewRoot")
+        self.assertEqual(proof["preserved_roots"], ["GoalRoot", "AllProofs"])
+        self.assertEqual(sorted(record["verification"]["accepted_axioms"]), sorted(proof_data.ALLOWED))
+        declarations = proof["primary_statements"]
+        self.assertEqual(len(declarations), 16)
+        self.assertEqual(len({d["theorem"] for d in declarations}), len(declarations))
+        for claim in declarations:
+            target = self.info["endpoints"][claim["theorem"]]
+            self.assertEqual(claim["module"], target["module"])
+            self.assertEqual(claim["source"],
+                             f"Hoffman_Lean4/{target['path']}#L{target['line']}-L{target['last']}")
+        for path in [proof["mapping"], proof["manifest"], proof["modules"],
+                     *(v for v in record["verification"].values()
+                       if isinstance(v, str) and v.startswith("Hoffman_Lean4/"))]:
+            self.assertIn(path, self.table)
+
     def test_distribution_layout(self):
         self.assertEqual({name for name in self.table if name.lower().endswith(".zip")},
                          {ARCHIVE.relative_to(ROOT).as_posix()})

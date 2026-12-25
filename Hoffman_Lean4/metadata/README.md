@@ -1,6 +1,6 @@
 # Source correspondence
 
-[Original inventory](OriginalSHA256SUMS) · [Current modules](modules.json) · [Original supplement](../publication/hoffman-journal-lean4.zip) · [Preservation check](../verification/Preservation.json)
+[Paper and declaration map](source-correspondence.json) · [Original inventory](OriginalSHA256SUMS) · [Current modules](modules.json) · [Original supplement](../publication/hoffman-journal-lean4.zip) · [Preservation check](../verification/Preservation.json)
 
 The starting point was the standalone `hoffman-journal-lean4.zip` distributed inside the journal submission. For identification, the containing submission ZIP had SHA-256 `9d75c5b46240a9c71ee6f7e279c9296125ae9c0a8f19845b98cf01375c829a8c`. Only the code ZIP is included here. The [source comparison](../scripts/proof_data.py) binds that ZIP to SHA-256 `3bad177a6c4e623e6c6a34f2cce5afe6c5838f276ac9e33b786231df8d273c6a` and checks each of the 79 entries of its internal inventory.
 
@@ -21,6 +21,10 @@ Paths on the left are relative to the archive directory `hoffman-supplement/`. T
 | `README.md`, `lakefile.toml` and `verify.py` | 3 | Kept in the [original ZIP](../publication/hoffman-journal-lean4.zip) for independent reproduction |
 
 The archive contains one additional file, `SHA256SUMS` itself. [OriginalSHA256SUMS](OriginalSHA256SUMS) copies it unchanged. The repository's [Lake configuration](../../lakefile.toml) places all original modules and the review edition in one workspace. Where an original source comment uses a path such as `HoffmanRoots.lean`, prepend `Hoffman_Lean4/` when running from this repository's root.
+
+## Reading the metadata
+
+[formalization.yaml](../../formalization.yaml) describes the subject classifications, sources, use of AI tools, scope and differences in proof organization. [source-correspondence.json](source-correspondence.json) records the DOI and both byline and record order, the precise software inputs, 16 principal Lean statements with source ranges, and the verification entry points. All its local paths are relative to the repository root. The [full theorem index](../THEOREM_INDEX.md) covers the other selected results.
 
 ## Module inventory
 

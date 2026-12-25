@@ -1,0 +1,161 @@
+{
+  "paper": {
+    "type": "preprint",
+    "title": "Hoffman's switching problem for symmetric sign matrices",
+    "location": "https://zenodo.org/records/25594660",
+    "doi": "10.5281/zenodo.25594660",
+    "date": "2026-12-24",
+    "creators": [
+      "Jue Ding",
+      "ZhiPeng Liu"
+    ],
+    "relationship": "formalizes",
+    "byline": [
+      "ZhiPeng Liu",
+      "Jue Ding"
+    ]
+  },
+  "original_question": {
+    "type": "problem",
+    "title": "A. J. Hoffman, Spectral functions of graphs, ICM 1974, p. 462, item (6)",
+    "location": "https://icmconjectures.com/1974-comb-6",
+    "relationship": "answers"
+  },
+  "archived_supplement": {
+    "type": "code",
+    "location": "Hoffman_Lean4/publication/hoffman-journal-lean4.zip",
+    "sha256": "3bad177a6c4e623e6c6a34f2cce5afe6c5838f276ac9e33b786231df8d273c6a",
+    "relationship": "preserves"
+  },
+  "formalization": {
+    "language": "Lean",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest": "lake-manifest.json",
+    "modules": "Hoffman_Lean4/metadata/modules.json",
+    "root": "ReviewRoot",
+    "preserved_roots": [
+      "GoalRoot",
+      "AllProofs"
+    ],
+    "primary_statements": [
+      {
+        "paper": "Theorem 1",
+        "theorem": "HoffmanRoots.byRoots",
+        "module": "HoffmanRoots",
+        "source": "Hoffman_Lean4/HoffmanRoots.lean#L38-L96"
+      },
+      {
+        "paper": "Theorem 1",
+        "theorem": "HoffmanReview.hoffman",
+        "module": "ReviewStatement",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewStatement.lean#L136-L146"
+      },
+      {
+        "paper": "Theorem 1, equation (18)",
+        "theorem": "HoffmanReview.fromDecomposition",
+        "module": "ReviewDerivation",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewDerivation.lean#L53-L66"
+      },
+      {
+        "paper": "Theorem 2",
+        "theorem": "HoffmanReview.allIndices",
+        "module": "ReviewUniform",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewUniform.lean#L80-L89"
+      },
+      {
+        "paper": "Theorem 3",
+        "theorem": "HoffmanReview.localInertia",
+        "module": "ReviewLocal",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewLocal.lean#L67-L81"
+      },
+      {
+        "paper": "Theorem 3, grid case",
+        "theorem": "HoffmanReview.gridInertia",
+        "module": "ReviewLocal",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewLocal.lean#L85-L101"
+      },
+      {
+        "paper": "Equation (20)",
+        "theorem": "HoffmanReview.beta_least",
+        "module": "ReviewEnvelope",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewEnvelope.lean#L52-L63"
+      },
+      {
+        "paper": "Proposition 18",
+        "theorem": "HoffmanReview.optimum_vs_rule",
+        "module": "ReviewCycle",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewCycle.lean#L29-L44"
+      },
+      {
+        "paper": "Corollary 8",
+        "theorem": "HoffmanReview.fixedExact",
+        "module": "ReviewChoices",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewChoices.lean#L88-L96"
+      },
+      {
+        "paper": "Corollary 9",
+        "theorem": "HoffmanReview.graphComparison",
+        "module": "ReviewGraph",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewGraph.lean#L26-L50"
+      },
+      {
+        "paper": "Equation (19)",
+        "theorem": "HoffmanReview.columnAtZero",
+        "module": "ReviewThreshold",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewThreshold.lean#L59-L64"
+      },
+      {
+        "paper": "Proposition 15",
+        "theorem": "HoffmanReview.missesSomeRank",
+        "module": "ReviewChoices",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewChoices.lean#L115-L128"
+      },
+      {
+        "paper": "Proposition 16",
+        "theorem": "HoffmanReview.minimumInGap",
+        "module": "ReviewThreshold",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewThreshold.lean#L40-L56"
+      },
+      {
+        "paper": "Proposition 17",
+        "theorem": "HoffmanReview.arithmetic",
+        "module": "ReviewThreshold",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewThreshold.lean#L68-L94"
+      },
+      {
+        "paper": "Appendix A, equation (42)",
+        "theorem": "HoffmanReview.Constants.levels_eq",
+        "module": "ReviewConstants",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewConstants.lean#L124-L133"
+      },
+      {
+        "paper": "Section 3.2",
+        "theorem": "HoffmanReview.Selector.run_eq",
+        "module": "ReviewSelector",
+        "source": "Hoffman_Lean4/Review/Lean/ReviewSelector.lean#L139-L142"
+      }
+    ],
+    "mapping": "Hoffman_Lean4/Review/FormalizationMapping.md",
+    "excluded": [
+      "Historical priority and attribution",
+      "Separate finite enumeration in Appendix C"
+    ],
+    "license": "Apache-2.0"
+  },
+  "verification": {
+    "command": "python3 -B Hoffman_Lean4/scripts/reproduce.py --offline --fresh",
+    "accepted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "local",
+    "evidence": "Hoffman_Lean4/verification/README.md",
+    "preservation": "Hoffman_Lean4/verification/Preservation.json",
+    "statement_definitions": "Hoffman_Lean4/Review/verification/StatementDefinitions.json",
+    "checked_modules": "Hoffman_Lean4/verification/Declarations.json",
+    "frozen_signatures": "Hoffman_Lean4/Audit.lean",
+    "mathematical_source_hashes": "Hoffman_Lean4/verification/ColdBuild.json"
+  }
+}

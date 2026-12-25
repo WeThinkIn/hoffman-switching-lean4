@@ -1,58 +1,50 @@
-version: 1
+version: v0.4
 project:
   name: "Hoffman's switching problem for symmetric sign matrices"
   description: >-
-    Lean proofs of Hoffman's switching inequality for all positive indices,
-    a simultaneous rule with an explicit query bound and a finite-alphabet
-    theorem on local inertia and sparse error.
-  authors: ["ZhiPeng Liu", "Jue Ding"]
+    A Lean 4.33.1 formalization of Hoffman's switching inequality at every
+    positive index, the simultaneous selection rule with its query bound,
+    the local inertia theorem with sparse error and the five-cycle optimum.
   license: "Apache-2.0"
-  license_file: LICENSE
+  authors: ["ZhiPeng Liu", "Jue Ding"]
 classification:
-  subjects: ["spectral graph theory", "linear algebra", "formalized mathematics"]
+  arxiv: [math.CO, math.SP]
 sources:
-  - type: preprint
-    title: "Hoffman's switching problem for symmetric sign matrices"
+  - title: "Hoffman's switching problem for symmetric sign matrices"
+    type: paper
     location: "https://zenodo.org/records/25594660"
-    doi: "10.5281/zenodo.25594660"
-    date: "2026-12-24"
-    creators: ["Jue Ding", "ZhiPeng Liu"]
     relationship: formalizes
-  - type: code
-    location: Hoffman_Lean4/publication/hoffman-journal-lean4.zip
-    sha256: 3bad177a6c4e623e6c6a34f2cce5afe6c5838f276ac9e33b786231df8d273c6a
-    relationship: preserves
-  - type: problem
-    title: "A. J. Hoffman, Spectral functions of graphs, ICM 1974, p. 462, item (6)"
-    location: "https://icmconjectures.com/1974-comb-6"
-    relationship: answers
-formalization:
-  language: Lean
-  toolchain: "leanprover/lean4:v4.33.1"
-  mathlib: "0df444a360eaa60ab8c11dca51a86af692955474"
-  manifest: lake-manifest.json
-  modules: Hoffman_Lean4/metadata/modules.json
-  root: ReviewRoot
-  preserved_roots: [GoalRoot, AllProofs]
-  primary_statements:
-    - {paper: "Theorem 1", theorem: HoffmanRoots.byRoots}
-    - {paper: "Theorem 1", theorem: HoffmanReview.hoffman}
-    - {paper: "Theorem 1, equation (18)", theorem: HoffmanReview.fromDecomposition}
-    - {paper: "Theorem 2", theorem: HoffmanReview.allIndices}
-    - {paper: "Theorem 3", theorem: HoffmanReview.localInertia}
-    - {paper: "Theorem 3, grid case", theorem: HoffmanReview.gridInertia}
-    - {paper: "Equation (20)", theorem: HoffmanReview.beta_least}
-    - {paper: "Proposition 18", theorem: HoffmanReview.optimum_vs_rule}
-  mapping: Hoffman_Lean4/Review/FormalizationMapping.md
-  excluded: ["Historical priority and attribution", "Separate finite enumeration in Appendix C"]
-verification:
-  command: "python3 -B Hoffman_Lean4/scripts/reproduce.py --offline --fresh"
-  accepted_axioms: [propext, Classical.choice, Quot.sound]
-  kind: local
-  evidence: Hoffman_Lean4/verification/README.md
-provenance:
-  ai_assisted: true
+automation:
+  methods:
+    - method: agent
+      framework: WuJie AI Lean 4 proof agent and OpenAI Codex
+      tool_setup: >-
+        AI-assisted mathematical research, Lean proof development, review
+        interfaces, reproducible checking and presentation of the sources.
+        The proof replays locally with Lean, Git and Python alone.
   notes: >-
-    The preprint describes AI assistance in the mathematical and formal work.
-    The additional reading interfaces and software checks were prepared
-    with Codex. All proofs are replayable without any model or service.
+    See the AI disclosure in the Zenodo preprint, DOI 10.5281/zenodo.25594660.
+    Codex assisted with the reading edition and verification software.
+    The pinned compiler and library revisions are recorded in
+    Hoffman_Lean4/metadata/source-correspondence.json.
+review:
+  status: agent-reviewed
+  notes: >-
+    Local checks include the original 60 signature probes, 150 transitive
+    axiom reports, an independent rebuild and comparison of the original
+    types and bodies, and fresh kernel replay of ReviewRoot. Evidence and
+    scope are described in Hoffman_Lean4/verification/README.md.
+    Human review of the mathematical interpretation remains separate.
+status:
+  scope: >-
+    The complete Lean supplement of Appendix B is preserved. The 55 library
+    modules, nine mathematical clients and AllProofs are imported alongside
+    13 review modules including ReviewRoot. The additional enumeration of
+    Appendix C and the discussion of priority are outside this certificate.
+fidelity:
+  divergences: >-
+    All 70 original Lean source files are unchanged. Additional declarations
+    express seven recurrences by finite formulas and iteration. The qualitative
+    descent may sum finite bounds where the paper takes maxima. The explicit
+    grid bounds agree. Lean checks the five-cycle polynomials by determinants.
+    See Hoffman_Lean4/Review/FormalizationMapping.md for the correspondence.
