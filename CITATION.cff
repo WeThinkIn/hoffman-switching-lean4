@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the Zenodo preprint for the mathematics. When reporting
+  a verification run, also identify the repository commit and Lean version.
+type: software
+title: "Hoffman's switching problem for symmetric sign matrices in Lean 4"
+authors:
+  - family-names: Liu
+    given-names: ZhiPeng
+  - family-names: Ding
+    given-names: Jue
+    orcid: "https://orcid.org/0009-0008-3639-4677"
+keywords:
+  - spectral graph theory
+  - symmetric sign matrices
+  - negative inertia
+  - formal verification
+  - Lean 4
+preferred-citation:
+  type: generic
+  title: "Hoffman's switching problem for symmetric sign matrices"
+  authors:
+    - family-names: Ding
+      given-names: Jue
+      orcid: "https://orcid.org/0009-0008-3639-4677"
+    - family-names: Liu
+      given-names: ZhiPeng
+  year: 2026
+  date-published: "2026-12-24"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25594660"
+  url: "https://zenodo.org/records/25594660"
+  notes: "Preprint. Creator order follows the Zenodo record."

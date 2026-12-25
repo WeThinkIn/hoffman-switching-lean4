@@ -16,7 +16,6 @@ from proof_data import P, inventory, modules, read_json, require
 
 
 def payload():
-    inventory()
     labels = annotations()
     info = read_json(P / "verification/Declarations.json")
     graph = read_json(P / "Review/verification/StatementDefinitions.json")
@@ -36,17 +35,30 @@ def payload():
         names[name] = dict(**labels[name], **meta, group=groups[meta["module"]],
                            defs=target["definitions"], rec=target["recursive_sources"],
                            prior=refs[name], later=sorted(t for t, ds in refs.items() if name in ds))
-    return {"theorems": names, "definitions": defs, "sources": sources,
+    library = {}
+    for m in files:
+        name, path = m["name"], m["path"]
+        library[name] = {"path": path, "group": "module", "kind": path, "line": 1,
+                         "last": len(sources[path]), "imports": info["modules"][name]["imports"],
+                         "theorems": m["endpoints"],
+                         "definitions": sorted(n for n, d in defs.items() if d["path"] == path)}
+    return {"theorems": names, "definitions": defs, "sources": sources, "library": library,
             "recursions": info["original_recursions"]}
 
 
-def export(destination):
-    page = (HERE / "reader.html").read_text(encoding="utf-8")
+def rendered():
+    page = (HERE / "reader.template.html").read_text(encoding="utf-8")
     data = json.dumps(payload(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     require(page.count("__HOFFMAN_CONTENT__") == 1, "Missing data slot")
+    return page.replace("__HOFFMAN_CONTENT__", data)
+
+
+def export(destination):
+    inventory()
+    page = rendered()
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("x", encoding="utf-8") as stream:
-        stream.write(page.replace("__HOFFMAN_CONTENT__", data))
+        stream.write(page)
     print(f"Wrote {destination.name} with original and review sources.")
 
 

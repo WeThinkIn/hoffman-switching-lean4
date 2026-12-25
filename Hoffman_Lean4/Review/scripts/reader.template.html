@@ -93,15 +93,15 @@ details{border-top:1px solid var(--line);padding-bottom:3px}
 <script id="data" type="application/json">__HOFFMAN_CONTENT__</script>
 <script>
 "use strict";
-const $=x=>document.getElementById(x), data=JSON.parse($("data").textContent), T=data.theorems,D=data.definitions;
+const $=x=>document.getElementById(x), data=JSON.parse($("data").textContent), T=data.theorems,D=data.definitions,M=data.library;
 let lang='zh', full=false;
 const tr=(zh,en)=>lang==='zh'?zh:en;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const groups={any:['全部定理','All theorems'],review:['复核层','Review'],core:['原始核心','Original core'],client:['原始应用','Original applications'],definition:['定义','Definitions']};
+const groups={any:['全部定理','All theorems'],review:['复核层','Review'],core:['原始核心','Original core'],client:['原始应用','Original applications'],definition:['定义','Definitions'],module:['模块','Modules']};
 const group=n=>tr(...groups[n]);
 const HR='HoffmanReview.', start=HR+'hoffman';
 const route=[
- ['T1','主定理','Main result',start],['T2','一个向量','One word',HR+'allIndices'],
+ ['T1','主定理','Main result',start],['T2','同一向量','One word',HR+'allIndices'],
  ['T3','局部惯性','Local inertia',HR+'localInertia'],['(20)','最小上界','Least bound',HR+'beta_least'],
  ['A','有限公式','Finite formulas',HR+'Constants.levels_eq'],['P18','五环','Five-cycle',HR+'optimum_vs_rule'],
  ['B','原始题面','Root statement','HoffmanRoots.byRoots']];
@@ -114,19 +114,20 @@ const commentary={
  'HoffmanReview.optimum_vs_rule':['最优向量为 (+,−,+,−,+)，最小值是 (1,2) 内的指定三次根。程序用 15 次读取返回 (+,+,+,+,−)，更新后的第三大特征值为 2。这个例子只给出全阶最小上界的下界。','The optimum (+,−,+,−,+) gives the isolated cubic root in (1,2). In 15 reads the rule returns (+,+,+,+,−), yielding 2. This gives a lower bound on the envelope over all orders.'],
  'HoffmanRoots.byRoots':['这一陈述直接使用普通转置、特征多项式的实根降序表和成功的下标查询。它在原投稿附件中已经不需要展开项目定义。','The archived statement already uses no project definitions. It asks for successful lookups in descending lists of real characteristic roots and uses ordinary transpose.']
 };
-const list=Object.keys(T).sort((a,b)=>a.localeCompare(b)), defs=Object.keys(D).sort((a,b)=>a.localeCompare(b));
+const priority=route.map(r=>r[3]);
+const list=[...priority,...Object.keys(T).filter(n=>!priority.includes(n)).sort((a,b)=>a.localeCompare(b))], mods=Object.keys(M).sort(),defs=Object.keys(D).sort((a,b)=>a.localeCompare(b));
 const short=n=>n.startsWith(HR)?n.slice(HR.length):n;
-const active=()=>{let n='';try{n=decodeURIComponent(location.hash.slice(1))}catch{}return Object.hasOwn(T,n)||Object.hasOwn(D,n)?n:start};
+const active=()=>{let n='';try{n=decodeURIComponent(location.hash.slice(1))}catch{}return Object.hasOwn(T,n)||Object.hasOwn(D,n)||Object.hasOwn(M,n)?n:start};
 function go(n){if(active()===n){render();return}location.hash=encodeURIComponent(n)}
 function btn(name,title){return '<button type="button" data-n="'+esc(name)+'" title="'+esc(name)+'">'+title+'</button>'}
 function bind(where){where.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{go(b.dataset.n);if(innerWidth<=900)$('entry').scrollIntoView({block:'start'})})}
 function hits(){
  const q=$('q').value.toLowerCase().trim(),scope=$('scope').value||'any';
- const results=(scope==='definition'?defs:list).filter(n=>{const t=T[n]||D[n];return (scope==='any'||scope==='definition'||t.group===scope)&&
+ const results=(scope==='module'?mods:scope==='definition'?defs:list).filter(n=>{const t=T[n]||D[n]||M[n];return (scope==='any'||scope==='definition'||t.group===scope)&&
  [n,t.paper,t.en,t.zh,t.path].join(' ').toLowerCase().includes(q)});
  $('count').textContent=tr(results.length+' 条结果',results.length+' results');
- $('hits').innerHTML=results.map(n=>{const t=T[n]||D[n];return btn(n,'<code>'+esc(short(n))+'</code>'+
-  esc(t[lang]||t.kind)+'<div class="meta">'+esc(t.paper?t.paper+'  ·  '+group(t.group):t.path)+'</div>')}).join('')||'<div class="empty">'+tr('未找到匹配项。请改用其他关键词或清除筛选。','No match. Try another phrase or clear the filter.')+'</div>';
+ $('hits').innerHTML=results.map(n=>{const t=T[n]||D[n]||M[n];return btn(n,'<code>'+esc(short(n))+'</code>'+
+  esc(t[lang]||(M[n]?group("module"):t.kind))+'<div class="meta">'+esc(t.paper?t.paper+'  ·  '+group(t.group):t.path)+'</div>')}).join('')||'<div class="empty">'+tr('未找到匹配项。请改用其他关键词或清除筛选。','No match. Try another phrase or clear the filter.')+'</div>';
  bind($('hits'));selectCurrent();
 }
 function selectCurrent(){
@@ -143,10 +144,10 @@ function highlight(s){
   (cut<0?'':'<span class="comment">'+esc(s.slice(cut))+'</span>');
 }
 function source(n){
- const x=T[n]||D[n],lines=data.sources[x.path],first=full?1:x.line,last=full?lines.length:x.last;
+ const x=T[n]||D[n]||M[n],lines=data.sources[x.path],first=full?1:x.line,last=full?lines.length:x.last;
  const body=lines.slice(first-1,last).map((s,i)=>'<span class="line'+(full&&i+first>=x.line&&i+first<=x.last?' focus':'')+'"><span class="ln">'+(first+i)+'</span>'+highlight(s)+'</span>').join('');
  $('code').innerHTML='<div class="codehead"><span class="loc">'+esc(x.path)+' · L'+x.line+'–'+x.last+'</span><button type="button" id="expand">'+(full?tr('只看声明','Declaration only'):tr('查看完整模块','Full module'))+'</button></div><pre tabindex="0">'+body+'</pre>';
- $('expand').onclick=()=>{full=!full;source(n)};
+ $('expand').hidden=Boolean(M[n]);$('expand').onclick=()=>{full=!full;source(n)};
  if(full){const h=$('code').querySelector('pre');h.scrollTop=Math.max(0,(x.line-3)*parseFloat(getComputedStyle(h).lineHeight))}
 }
 function related(title,items,open=false,explanation=''){
@@ -154,11 +155,11 @@ function related(title,items,open=false,explanation=''){
   (explanation?'<div class="detailsbody">'+explanation+'</div>':'')+'<div class="chips">'+items.map(n=>btn(n,esc(short(n)))).join('')+'</div></details>'
 }
 function render(){
- full=false;const n=active(),t=T[n],x=t||D[n];
+ full=false;const n=active(),t=T[n],x=t||D[n]||M[n];
  let html='<div class="kicker"><span class="tier">'+group(x.group||'definition')+'</span>'+esc(x.paper||x.kind)+'</div>'+
  '<h2>'+esc(x[lang]||n)+'</h2>'+(t?'<div class="fullname">'+esc(n)+'</div>':'');
  if(commentary[n])html+='<p class="context">'+tr(...commentary[n])+'</p>';
- if(t)html+='<div class="stats"><span><b>'+t.defs.length+'</b> '+tr('个陈述定义','statement definitions')+'</span><span><b>'+t.rec.length+'</b> '+tr('个原自递归定义','original recursive definitions')+'</span><span>'+tr('公理','Axioms')+' · '+esc(t.axioms.join(', ')||tr('无','none'))+'</span></div>';
+ if(t)html+='<div class="stats"><span><b>'+t.defs.length+'</b> '+tr('项陈述定义','statement definitions')+'</span><span><b>'+t.rec.length+'</b> '+tr('项原库自递归定义','original recursive definitions')+'</span><span>'+tr('公理','Axioms')+' · '+esc(t.axioms.join(', ')||tr('无','none'))+'</span></div>';
  if(!t&&x.kind==='matcher')html+='<p class="context">'+tr('Lean 生成的匹配辅助项。这里显示产生它的原始声明。','Lean generated this matcher. Its source declaration appears below.')+'</p>';
  html+='<div id="code" class="code"></div>';
  if(t){
@@ -166,9 +167,17 @@ function render(){
   html+=related(tr('最近的已审计定理','Nearest audited theorems'),t.prior,true,tr('沿声明的类型和证明追溯，跳过中间辅助项。','Follow the type and proof through intermediate helpers.'));
   html+=related(tr('引用本定理的入口','Downstream endpoints'),t.later);
   if(t.rec.length)html+=related(tr('有限表达式与原递归的等式','Bridges for recursive definitions'),t.rec.map(r=>data.recursions[r]),true);
+ }else if(M[n]){
+  html+=related(tr('本模块的定理入口','Audited theorems in this module'),x.theorems,true);
+  html+=related(tr('本模块的陈述定义','Statement definitions in this module'),x.definitions,true);
+  html+=related(tr('直接导入的项目模块','Direct project imports'),x.imports,true);
  }else{
   if(data.recursions[n])html+=related(tr('等价表达式','Equivalent formula'),[data.recursions[n]],true);
   html+=related(tr('使用此定义的陈述','Statements using this definition'),x.uses,true);
+ }
+ if(t||D[n]){
+  const mod=mods.find(m=>M[m].path===x.path);
+  html+=related(tr('所属模块','Source module'),[mod],false);
  }
  $('entry').innerHTML=html;bind($('entry'));source(n);selectCurrent();
  document.title=short(n)+' · Hoffman · Lean 4';
@@ -183,7 +192,7 @@ function init(){
  const prev=$('scope').value||'any';$('scope').innerHTML=Object.keys(groups).map(k=>'<option value="'+k+'">'+group(k)+'</option>').join('');$('scope').value=prev;
  $('route').innerHTML=route.map(([ref,zh,en,n])=>btn(n,'<small>'+ref+'</small>'+tr(zh,en))).join('');bind($('route'));hits();render();
 }
-$('scope').onchange=hits;$('q').oninput=hits;$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';init()};
+$('scope').onchange=()=>{$('q').value='';hits()};$('q').oninput=hits;$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';init()};
 $('clear').onclick=()=>{$('q').value='';$('scope').value='any';hits()};
 addEventListener('hashchange',()=>{render();if(innerWidth>900&&scrollY>$('entry').offsetTop)scrollTo(0,$('entry').offsetTop-10)});
 init();

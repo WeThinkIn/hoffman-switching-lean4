@@ -39,8 +39,10 @@ def main (args : List String) : IO Unit := do
   unless mods.length == 65 && mods.eraseDups.length == 65 && mods.contains `AllProofs do
     fail "Expected all 65 original modules including both import roots"
   let sysroot ← findSysroot
+  let pkgRoot := (← IO.currentDir) / ".lake" / "packages"
+  let folder := (pkgRoot.toString.replace "\\" "/") ++ "/"
   let deps := ((← searchPathRef.get).filter fun p =>
-    (p.toString.replace "\\" "/").contains "/.lake/packages/") ++ [sysroot / "lib/lean"]
+    (p.toString.replace "\\" "/").startsWith folder) ++ [sysroot / "lib/lean"]
   unless deps.length == 10 do fail "Use lake env lean with the nine external packages"
   let old ← load oldDir deps mods
   let current ← load newDir deps mods

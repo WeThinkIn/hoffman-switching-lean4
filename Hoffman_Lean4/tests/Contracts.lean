@@ -3,7 +3,8 @@ import ReviewRoot
 /-!
 Read these as requests from a downstream user. Example 1 has no project
 definitions in its type. The next three recover the original quantitative
-contracts by the proved equalities. The last examples check consequences
+contracts by the proved equalities. Two recover the original local
+decomposition theorems. The last examples check consequences
 without traversing the construction.
 -/
 
@@ -55,6 +56,33 @@ example {n : ℕ} (k T : ℕ) (hT : 1 ≤ T) (B : Alg.Bits n) (hn : 0 < n)
     eig (upd (Alg.matrix B) s) (k+1) ≤ (FixedParameters.ceiling k T : ℝ) := by
   simpa only [HoffmanReview.parameters_eq, HoffmanReview.fixedRun_eq, HoffmanReview.fixedWord_eq]
     using HoffmanReview.fixedExact k T hT B hn hk hs ht
+
+/-- Recover the original finite-alphabet split. The caller need not
+supply decidable equality or a particular choice of types. -/
+example (k d : ℕ) (E : Finset ℝ) :
+    ∃ (N D : ℕ) (c : ℝ), 0 ≤ c ∧
+    ∀ (X : Type) [Fintype X] (G : Mat X), Palette d E G → Tests G k N →
+      Decomposition.Split k D c G := by
+  classical
+  obtain ⟨N, D, c, hc, build⟩ := HoffmanReview.localInertia k d E
+  refine ⟨N, D, c, hc, ?_⟩
+  rintro X _ G ⟨τ, a, sym, entries, pairs⟩ tests
+  have h := HoffmanReview.symmetric_iff.mpr sym
+  have small := (HoffmanReview.principal_iff h).mp tests
+  exact HoffmanReview.sparseSplit_iff.mp (build X G τ a h entries pairs small).1
+
+/-- Recover the exact grid constants and both of the original row bounds. -/
+example {X : Type} [Fintype X] {G : Mat X} (k d M p : ℕ) (hp : 1 ≤ p) (hpM : p ≤ M)
+    (pal : Palette d (Eff.grid M p) G) (tests : Tests G k (Eff.levels k d M).1) :
+    Decomposition.Split k (Eff.levels k d M).2 (Eff.levels k d M).2 G := by
+  classical
+  obtain ⟨τ, a, sym, entries, pairs⟩ := pal
+  have h := HoffmanReview.symmetric_iff.mpr sym
+  have build := HoffmanReview.gridInertia k d M p hp hpM τ a h
+    (fun x y => ((Eff.gridFacts M p hp hpM).2.1 _).mp (entries x y)) pairs
+  rw [HoffmanReview.Constants.levels_eq] at build
+  have small := (HoffmanReview.principal_iff h).mp tests
+  exact HoffmanReview.sparseSplit_iff.mp (build small).1
 
 /-- All thresholds at once, without an assumption about continuity. -/
 example (i : ℕ) (hi : 0 < i) :

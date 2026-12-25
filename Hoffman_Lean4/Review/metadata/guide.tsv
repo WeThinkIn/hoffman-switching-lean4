@@ -79,7 +79,7 @@ GraphSwitching.graphBound	C9	Give an attained adjacency minimum and the Seidel s
 GraphSwitching.diagonalBounds	C9	Bound the spectral effect of independent diagonal signs	控制自由对角符号对谱的影响
 GraphSwitching.transfer	C9	Pass a graph bound back to sign matrices with additive cost 2	把图上的界加 2 后传回符号矩阵
 ZeroExample.columnOptimal	(19)	Every column attains the minimum at zero	输入对应特征值为零时每列均最优
-ZeroExample.four	§3.4	Separate the rule from the zero-branch optimum in order four	四阶例子区分选择算法与零点最优解
+ZeroExample.four	§6.1	Separate the rule from the zero-branch optimum in order four	四阶例子区分选择算法与零点最优解
 Divisibility.integralHalf	P17	Show half of each updated root is an algebraic integer	证明更新矩阵每个实根的一半是代数整数
 Divisibility.strict	P17	Exclude equality by algebraic integrality	用代数整性排除等号
 Simultaneous.noCommon	P15	Exclude a simultaneous minimizer for every order at least two	排除二阶及以上的共同极小化向量

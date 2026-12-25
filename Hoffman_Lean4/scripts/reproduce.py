@@ -37,6 +37,29 @@ def command(*args, env, stdin=None, cwd=ROOT, show=False):
     return result.stdout
 
 
+def build_project(env, offline, verbose):
+    """Show progress during a long source build and keep the log for the audit."""
+    args = ["lake", *(["--no-cache"] if offline else []), "build"]
+    log, count = [], 0
+    with subprocess.Popen(args, cwd=ROOT, env=env, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, encoding="utf-8") as proc:
+        for line in proc.stdout:
+            log.append(line)
+            if verbose:
+                print(line, end="", flush=True)
+            elif "] Built " in line:
+                count += 1
+                if count % 250 == 0:
+                    note(f"  Compiled {count} Lake targets so far.")
+        status = proc.wait()
+    if status and not verbose:
+        print("".join(log[-100:]), end="", flush=True)
+    require(status == 0, "Lake build failed. Use --verbose for the complete log.")
+    output = "".join(log)
+    require("Build completed successfully" in output, "Lake did not complete")
+    return output
+
+
 def run_lean(path, env, *args, stdin=None):
     return command("lake", "env", "lean", *args, PROJECT + path, env=env, stdin=stdin)
 
@@ -90,8 +113,13 @@ def examples(env):
 
 
 def verify(args):
+    inventory_hash = digest(ROOT / "SHA256SUMS")
     proof = inventory()
     note("Source inventory, archived supplement, 70 original Lean files and nine packs match.")
+    tests = offline_environment()
+    tests.pop("PYTHONOPTIMIZE", None)
+    command(sys.executable, "-B", PROJECT + "tests/test_reproduction.py", env=tests)
+    note("Repository links, generated reading material and verifier regression tests passed.")
     if args.files_only:
         return
     pins = read_pins()
@@ -112,14 +140,14 @@ def verify(args):
     fresh_local = not (ROOT / ".lake/build/lib/lean").exists()
     no_objects = args.offline and not any(
         (ROOT / ".lake/packages" / pin["name"] / ".lake/build").exists() for pin in pins)
-    opts = ["--no-cache"] if args.offline else []
     note("Building ReviewRoot and both original import roots…")
-    log = command("lake", *opts, "build", env=env, show=args.verbose)
-    require("Build completed successfully" in log, "Lake did not complete")
+    log = build_project(env, args.offline, args.verbose)
     parallel(validate, ROOT / ".lake/packages", pins)
     built = set(re.findall(r"\] Built ([^\s]+)", log))
     rebuilt = sorted({m["name"] for m in mods} & built)
-    note(f"Lake checked 78 local modules, recompiling {len(rebuilt)} in this invocation.")
+    if fresh_local:
+        require(len(rebuilt) == len(mods), "Fresh workspace did not build every local module")
+    note(f"Lake checked {len(mods)} local modules, recompiling {len(rebuilt)} in this invocation.")
     records, info, graph = audit(mods, env)
     if args.fresh:
         note("Rebuilding the original supplement independently and comparing elaborated bodies…")
@@ -129,8 +157,11 @@ def verify(args):
     outputs = examples(env)
     if args.fresh:
         note("Replaying ReviewRoot and its full import closure in a fresh kernel…")
-        command("lake", "env", "leanchecker", "--fresh", "--verbose", "ReviewRoot", env=env, show=True)
-    require(inventory() == proof, "Repository inputs changed during verification")
+        replay = command("lake", "env", "leanchecker", "--fresh", "--verbose", "ReviewRoot",
+                         env=env, show=True)
+        require("replaying ReviewRoot with --fresh" in replay, "Missing fresh replay confirmation")
+    require(inventory() == proof and digest(ROOT / "SHA256SUMS") == inventory_hash,
+            "Repository inputs changed during verification")
     summary = {"toolchain": LEAN, "lean_commit": LEAN_COMMIT,
                "dependency_commits": {p["name"]: p["commit"] for p in pins},
                "mode": {"offline": args.offline, "fresh_replay": args.fresh,
@@ -143,6 +174,12 @@ def verify(args):
                "statement_definitions": sum(n["counted"] for n in graph["nodes"].values()),
                "examples": outputs, "passed": True,
                "inputs": {m["path"]: digest(P / m["path"]) for m in mods}}
+    summary["root_inventory_sha256"] = inventory_hash
+    summary["frozen_signatures"] = AUDITS["core"][1]
+    if args.fresh:
+        summary["kernel_replay_target"] = "ReviewRoot"
+        comparison = read_json(P / "verification/Preservation.json")
+        summary["preservation"] = {k: v for k, v in comparison.items() if k != "by_module"}
     if args.report:
         report = args.report.expanduser().resolve()
         report.parent.mkdir(parents=True, exist_ok=True)

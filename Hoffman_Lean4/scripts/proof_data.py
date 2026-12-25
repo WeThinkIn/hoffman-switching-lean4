@@ -153,11 +153,11 @@ def inventory():
         path = ROOT / name
         require(path.resolve().is_relative_to(ROOT) and digest(path) == value,
                 f"Source inventory failed: {name}")
-    for ext in ("*.lean", "*.py", "*.toml", "*.pack"):
+    for ext in ("*.lean", "*.py", "*.toml", "*.pack", "*.html", "*.tsv", "*.cff", "*.yaml"):
         for top in [P, ROOT]:
             files = top.rglob(ext) if top == P else top.glob(ext)
             for f in files:
-                if ".lake" not in f.parts:
+                if ".lake" not in f.relative_to(ROOT).parts:
                     require(f.relative_to(ROOT).as_posix() in table, f"Unlisted source: {f.name}")
     for subtree in [P, P / "Review"]:
         local = hashes(subtree / "SHA256SUMS")

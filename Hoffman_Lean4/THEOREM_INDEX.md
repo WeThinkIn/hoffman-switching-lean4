@@ -489,7 +489,7 @@ Each name links to its Lean declaration and proof. The reference column follows 
 | Theorem | Paper | What to check / 核对内容 | Defs |
 | --- | --- | --- | ---: |
 | [`ZeroExample.columnOptimal`](examples/ZeroExample.lean#L14-L28) | (19) | Every column attains the minimum at zero<br>输入对应特征值为零时每列均最优 | 10 |
-| [`ZeroExample.four`](examples/ZeroExample.lean#L106-L122) | §3.4 | Separate the rule from the zero-branch optimum in order four<br>四阶例子区分选择算法与零点最优解 | 34 |
+| [`ZeroExample.four`](examples/ZeroExample.lean#L106-L122) | §6.1 | Separate the rule from the zero-branch optimum in order four<br>四阶例子区分选择算法与零点最优解 | 34 |
 
 ### [examples.Divisibility](examples/Divisibility.lean)
 

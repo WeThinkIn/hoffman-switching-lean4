@@ -1,0 +1,13 @@
+Project and third-party rights
+
+The original Lean supplement and the accompanying review materials are
+provided here for inspection. The original supplement did not specify a
+software license. No additional software license is granted by this notice.
+Copyright remains with the respective rights holders.
+
+The linked Zenodo preprint has its own terms. Its license is not applied
+to the source code by this notice.
+
+Each third-party dependency retains its upstream license. See
+Hoffman_Lean4/dependencies/licenses/ and Hoffman_Lean4/dependencies/sources.json
+for the texts and their correspondence to the pinned source snapshots.
