@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Hoffman · Lean 4</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaf7;--ink:#122e3b;--muted:#536b75;--line:#dce3e2;--green:#076b5f;--pale:#e4f2ec;--blue:#1c5485;--mono:'SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+button,input,select{font:inherit;color:inherit}button,a{touch-action:manipulation}
+a{color:var(--green);text-underline-offset:3px}button{background:none;border:none;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d79740;outline-offset:3px}
+button:hover{color:var(--green);background:#f1f7f4}pre,code,.code,.loc{font-family:var(--mono)}
+.wrap{width:min(1530px,100%);padding-inline:clamp(16px,3vw,52px);margin:auto}
+header{background:#123744;color:#fff}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:17px}
+.brand{font-family:Georgia,serif;font-size:21px;letter-spacing:.01em;line-height:1.3}
+.brand b{font:600 12px var(--mono);color:#98d8c7;border:1px solid #47767a;border-radius:6px;padding:5px 7px;margin-right:12px;vertical-align:3px}
+nav{display:flex;gap:18px;align-items:center;white-space:nowrap}
+nav button,nav a{color:#ebf5f4;font-size:14px}nav button{border:1px solid #74929b;border-radius:6px;padding:3px 10px}
+nav button:hover{background:#244f5a;color:white}.intro{padding-block:22px 21px;display:flex;align-items:center;gap:30px;justify-content:space-between}
+.intro h1{font-size:clamp(22px,2vw,32px);line-height:1.35;font-weight:660;margin:0 0 5px;letter-spacing:-.035em}
+.intro p{color:var(--muted);margin:0;font-size:14px}
+.formula{font:italic clamp(22px,2.2vw,32px) Georgia,serif;white-space:nowrap;color:#164958;line-height:1.7}
+.formula sub{font-size:60%;margin:0 .05em}.formula .roman{font-style:normal}
+#route{display:flex;gap:9px;flex-wrap:wrap;padding-bottom:22px}
+#route button{font-size:14px;font-weight:560;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 13px}
+#route small{font:600 12px var(--mono);color:var(--green);margin-right:.65em}
+#route button.on,#route button:hover{border-color:var(--green);background:var(--pale)}
+.layout{display:grid;grid-template-columns:clamp(270px,24vw,358px) minmax(0,1fr);gap:22px;align-items:start}
+aside,article{background:white;border:1px solid var(--line);border-radius:13px;min-width:0}
+aside{position:sticky;top:12px;overflow:hidden}
+.filters{padding:17px 16px 11px;border-bottom:1px solid var(--line)}
+#q,select{width:100%;border:1px solid #bfcfce;background:white;color:var(--ink);padding:9px 11px;border-radius:7px}
+#q{font-size:14px}select{margin-top:9px;font-size:14px}
+.feedback{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:9px}
+#clear{padding:2px 5px;color:var(--green)}
+#hits{max-height:min(68vh,calc(100vh - 220px));overflow:auto;overscroll-behavior:contain}
+#hits button{display:block;position:relative;width:100%;padding:12px 16px;border-bottom:1px solid #e9eeed;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#hits .on{background:#e6f3ee;box-shadow:inset 4px 0 var(--green)}
+#hits code{color:var(--green);font-size:12px;font-weight:600;display:block;margin-bottom:4px}
+#hits .meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+#hits .empty{padding:18px;color:var(--muted)}
+article{padding:clamp(16px,2vw,32px);min-height:45vh}
+.kicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-weight:600;color:var(--green);font-size:13px}
+.tier{padding:2px 8px;border-radius:5px;background:var(--pale)}
+h2{margin:13px 0 5px;letter-spacing:-.025em;font-size:clamp(20px,1.8vw,28px);line-height:1.4;overflow-wrap:anywhere}
+.fullname{font:15px/1.55 var(--mono);color:#236181;overflow-wrap:anywhere}
+.context{margin:15px 0 20px;line-height:1.8;max-width:86ch;color:#304c57}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 18px;font-size:13px;color:var(--muted)}
+.stats span{display:inline-block}.stats b{color:var(--ink);font-weight:640}
+.code{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f7f9f9;margin:12px 0 17px}
+.codehead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;background:#eef3f3;padding:8px 12px;border-bottom:1px solid var(--line)}
+.loc{color:#35505a;font-size:12px;overflow-wrap:anywhere}.codehead button{font:500 13px system-ui;color:var(--green);padding:2px 5px}
+pre{font-size:13.5px;line-height:1.72;overflow:auto;max-height:64vh;tab-size:2;margin:0;padding:13px 0;white-space:pre}
+.ln{display:inline-block;width:4em;text-align:right;padding-right:13px;margin-right:13px;color:#778b92;user-select:none;border-right:1px solid #e0e9e8;font-size:.91em}
+.line{display:block;min-width:max-content;padding-right:16px}.line.focus{background:#e5f1e9}
+.line .kw{color:#6a3c8a;font-weight:600}.line .logic{color:#075c8c;font-weight:600}.line .comment{color:#5c757c}
+summary{cursor:pointer;font-size:15px;font-weight:610;padding-block:11px}
+details{border-top:1px solid var(--line);padding-bottom:3px}
+.detailsbody{font-size:13px;color:var(--muted);margin:0 0 13px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
+.chips button{max-width:100%;border:1px solid #c6d8d5;border-radius:6px;padding:5px 9px;color:var(--green);font:12.5px/1.6 var(--mono);background:#f9fcfb;overflow-wrap:anywhere}
+.chips button:hover{border-color:var(--green);background:#edf5f2}
+#foot{font-size:13px;color:var(--muted);padding-block:24px 35px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:15px}aside{position:static}#hits{max-height:170px}.filters{display:grid;grid-template-columns:minmax(0,1fr) 155px;gap:8px;padding:11px}select{margin:0}.feedback{grid-column:1 / -1;margin:0 4px}.intro{display:block;padding-block:15px}.formula{margin-top:7px}.head{flex-wrap:wrap}.brand{font-size:18px}#route{padding-bottom:12px}#route button{padding:6px 9px;font-size:13px}.line .ln{margin-right:7px;padding-right:7px;width:3em}pre{font-size:12.5px}}
+@media(max-width:480px){.head{gap:12px}.brand{font-size:17px}.brand b{margin-right:6px;font-size:11px}.wrap{padding-inline:12px}.filters{grid-template-columns:minmax(0,1fr) 110px}.formula{font-size:20px}.intro p{font-size:13px}#q,select{font-size:13px;padding-inline:6px}#hits{max-height:130px}.loc{font-size:11px}article{padding:15px}}
+@media print{aside,#route,nav,.codehead button{display:none}.layout{display:block}pre{white-space:pre-wrap;max-height:none;font-size:9pt}.line{min-width:0;overflow-wrap:anywhere}.head{color:#123744}.brand b{color:#123744}article{border:none;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="brand"><b>LEAN 4.33.1</b>Hoffman · 1974</div>
+<nav><a href="https://zenodo.org/records/25594660" target="_blank" rel="noopener">Zenodo ↗</a>
+<button id="language" type="button">English</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 id="title"></h1><p id="summary"></p></div>
+<div class="formula"><span class="roman">min</span><sub>D</sub> λ<sub>i</sub>(DRD + J<sub>n</sub>) ≤ f<sub>i</sub>(λ<sub>i</sub>(R))</div></div>
+<div id="route"></div>
+<div class="layout">
+<aside>
+ <div class="filters"><input id="q" type="search" autocomplete="off" spellcheck="false"><select id="scope"></select>
+ <div class="feedback"><span id="count" aria-live="polite"></span><button type="button" id="clear"></button></div></div>
+ <div id="hits"></div>
+</aside>
+<article id="entry" aria-live="polite"></article>
+</div>
+<footer id="foot"></footer>
+</main>
+<script id="data" type="application/json">__HOFFMAN_CONTENT__</script>
+<script>
+"use strict";
+const $=x=>document.getElementById(x), data=JSON.parse($("data").textContent), T=data.theorems,D=data.definitions;
+let lang='zh', full=false;
+const tr=(zh,en)=>lang==='zh'?zh:en;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const groups={any:['全部定理','All theorems'],review:['复核层','Review'],core:['原始核心','Original core'],client:['原始应用','Original applications'],definition:['定义','Definitions']};
+const group=n=>tr(...groups[n]);
+const HR='HoffmanReview.', start=HR+'hoffman';
+const route=[
+ ['T1','主定理','Main result',start],['T2','一个向量','One word',HR+'allIndices'],
+ ['T3','局部惯性','Local inertia',HR+'localInertia'],['(20)','最小上界','Least bound',HR+'beta_least'],
+ ['A','有限公式','Finite formulas',HR+'Constants.levels_eq'],['P18','五环','Five-cycle',HR+'optimum_vs_rule'],
+ ['B','原始题面','Root statement','HoffmanRoots.byRoots']];
+const commentary={
+ 'HoffmanReview.hoffman':['先固定正整数 i，再选函数 f。矩阵的阶数、对角符号与阈值都可变化。两个 IsLeast 断言保证同一数值既能取到，也不超过任何其他候选值。取 t = x 就得到原题。','Fix i first and choose f before the order, matrix and threshold. Both IsLeast assertions include attainment. The same number minimizes both candidate sets. Set t = x to recover the original question.'],
+ 'HoffmanReview.allIndices':['一次运行得到 s 和查询次数。所有指标 i 与阈值 t 都在这次运行之后量化。上界参数 k 等于 i − 1。下面三个改写分别核对符号、完整运行结果和数值界。','One run supplies s and a query count. All indices i and thresholds t are quantified afterwards. The integer parameter k equals i − 1. The three rewrites check the decoded word, complete run and numerical cap.'],
+ 'HoffmanReview.localInertia':['矩阵阶数不进入常数 N、D 和 c。negativeCount 按重数只计严格负根。每个小主子矩阵通过检验后，可得到半正定部分、至多 k 个负秩一项和逐行受控的对称误差。','N, D and c are independent of the order. Count strictly negative roots with multiplicity. Small principal tests give a PSD part, at most k negative rank-one terms and a symmetric error with both row bounds.'],
+ 'HoffmanReview.beta_least':['比较类由所有非负、非减、逐点成立的候选函数组成。候选集合加入 0，确保没有合格矩阵时也非空。最小性在实函数的逐点序下理解。','Order functions pointwise. Compare nonnegative nondecreasing functions satisfying the pointwise bound. Zero is included in each candidate set so it is nonempty even without a qualifying matrix.'],
+ 'HoffmanReview.Constants.levels_eq':['从 (d,M) 出发沿 nextPair 走 k 步。把包含起点的 k+1 个位置上的检验阶数相加，把平移量取最大。不要在计算机上展开完整常数。','Start at (d,M) and take k steps of nextPair. Sum the test orders and maximize the shifts over k+1 states including the initial one. Avoid evaluating the enormous full bound.'],
+ 'HoffmanReview.optimum_vs_rule':['最优向量为 (+,−,+,−,+)，最小值是 (1,2) 内的指定三次根。程序用 15 次读取返回 (+,+,+,+,−)，更新后的第三大特征值为 2。这个例子只给出全阶最小上界的下界。','The optimum (+,−,+,−,+) gives the isolated cubic root in (1,2). In 15 reads the rule returns (+,+,+,+,−), yielding 2. This gives a lower bound on the envelope over all orders.'],
+ 'HoffmanRoots.byRoots':['这一陈述直接使用普通转置、特征多项式的实根降序表和成功的下标查询。它在原投稿附件中已经不需要展开项目定义。','The archived statement already uses no project definitions. It asks for successful lookups in descending lists of real characteristic roots and uses ordinary transpose.']
+};
+const list=Object.keys(T).sort((a,b)=>a.localeCompare(b)), defs=Object.keys(D).sort((a,b)=>a.localeCompare(b));
+const short=n=>n.startsWith(HR)?n.slice(HR.length):n;
+const active=()=>{let n='';try{n=decodeURIComponent(location.hash.slice(1))}catch{}return Object.hasOwn(T,n)||Object.hasOwn(D,n)?n:start};
+function go(n){if(active()===n){render();return}location.hash=encodeURIComponent(n)}
+function btn(name,title){return '<button type="button" data-n="'+esc(name)+'" title="'+esc(name)+'">'+title+'</button>'}
+function bind(where){where.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{go(b.dataset.n);if(innerWidth<=900)$('entry').scrollIntoView({block:'start'})})}
+function hits(){
+ const q=$('q').value.toLowerCase().trim(),scope=$('scope').value||'any';
+ const results=(scope==='definition'?defs:list).filter(n=>{const t=T[n]||D[n];return (scope==='any'||scope==='definition'||t.group===scope)&&
+ [n,t.paper,t.en,t.zh,t.path].join(' ').toLowerCase().includes(q)});
+ $('count').textContent=tr(results.length+' 条结果',results.length+' results');
+ $('hits').innerHTML=results.map(n=>{const t=T[n]||D[n];return btn(n,'<code>'+esc(short(n))+'</code>'+
+  esc(t[lang]||t.kind)+'<div class="meta">'+esc(t.paper?t.paper+'  ·  '+group(t.group):t.path)+'</div>')}).join('')||'<div class="empty">'+tr('未找到匹配项。请改用其他关键词或清除筛选。','No match. Try another phrase or clear the filter.')+'</div>';
+ bind($('hits'));selectCurrent();
+}
+function selectCurrent(){
+ for(const id of ['hits','route']) $(id).querySelectorAll('button').forEach(b=>{
+   const on=b.dataset.n===active();b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+ });
+ const cur=$('hits').querySelector('.on'),box=$('hits');
+ if(cur){const y=cur.getBoundingClientRect().top-box.getBoundingClientRect().top;
+  if(y<0||y+cur.offsetHeight>box.clientHeight) box.scrollTop+=y-12}
+}
+function highlight(s){
+ const cut=s.indexOf('--'),base=cut<0?s:s.slice(0,cut);
+ return esc(base).replace(/\b(theorem|lemma|def|abbrev|structure|where|import|namespace|noncomputable|variable|end|section|private|open|by|let|have|suffices|obtain|refine|exact|apply|rw|rintro|intro|cases|induction|constructor|simp|only|simpa|unfold|congr|fun|match|with|if|then|else|from)\b/g,'<span class="kw">$1</span>').replace(/(∀|∃|↔|∧|∨|→|≤|≥|≠|∈|⊆|∑|∏)/g,'<span class="logic">$1</span>')+
+  (cut<0?'':'<span class="comment">'+esc(s.slice(cut))+'</span>');
+}
+function source(n){
+ const x=T[n]||D[n],lines=data.sources[x.path],first=full?1:x.line,last=full?lines.length:x.last;
+ const body=lines.slice(first-1,last).map((s,i)=>'<span class="line'+(full&&i+first>=x.line&&i+first<=x.last?' focus':'')+'"><span class="ln">'+(first+i)+'</span>'+highlight(s)+'</span>').join('');
+ $('code').innerHTML='<div class="codehead"><span class="loc">'+esc(x.path)+' · L'+x.line+'–'+x.last+'</span><button type="button" id="expand">'+(full?tr('只看声明','Declaration only'):tr('查看完整模块','Full module'))+'</button></div><pre tabindex="0">'+body+'</pre>';
+ $('expand').onclick=()=>{full=!full;source(n)};
+ if(full){const h=$('code').querySelector('pre');h.scrollTop=Math.max(0,(x.line-3)*parseFloat(getComputedStyle(h).lineHeight))}
+}
+function related(title,items,open=false,explanation=''){
+ return '<details '+(open?'open':'')+'><summary>'+title+' · '+items.length+'</summary>'+
+  (explanation?'<div class="detailsbody">'+explanation+'</div>':'')+'<div class="chips">'+items.map(n=>btn(n,esc(short(n)))).join('')+'</div></details>'
+}
+function render(){
+ full=false;const n=active(),t=T[n],x=t||D[n];
+ let html='<div class="kicker"><span class="tier">'+group(x.group||'definition')+'</span>'+esc(x.paper||x.kind)+'</div>'+
+ '<h2>'+esc(x[lang]||n)+'</h2>'+(t?'<div class="fullname">'+esc(n)+'</div>':'');
+ if(commentary[n])html+='<p class="context">'+tr(...commentary[n])+'</p>';
+ if(t)html+='<div class="stats"><span><b>'+t.defs.length+'</b> '+tr('个陈述定义','statement definitions')+'</span><span><b>'+t.rec.length+'</b> '+tr('个原自递归定义','original recursive definitions')+'</span><span>'+tr('公理','Axioms')+' · '+esc(t.axioms.join(', ')||tr('无','none'))+'</span></div>';
+ if(!t&&x.kind==='matcher')html+='<p class="context">'+tr('Lean 生成的匹配辅助项。这里显示产生它的原始声明。','Lean generated this matcher. Its source declaration appears below.')+'</p>';
+ html+='<div id="code" class="code"></div>';
+ if(t){
+  html+=related(tr('陈述中用到的定义','Definitions in the statement'),t.defs,t.defs.length<=7,tr('含间接引用，不计证明体和外部库。','Includes indirect references. Excludes proofs and external libraries.'));
+  html+=related(tr('最近的已审计定理','Nearest audited theorems'),t.prior,true,tr('沿声明的类型和证明追溯，跳过中间辅助项。','Follow the type and proof through intermediate helpers.'));
+  html+=related(tr('引用本定理的入口','Downstream endpoints'),t.later);
+  if(t.rec.length)html+=related(tr('有限表达式与原递归的等式','Bridges for recursive definitions'),t.rec.map(r=>data.recursions[r]),true);
+ }else{
+  if(data.recursions[n])html+=related(tr('等价表达式','Equivalent formula'),[data.recursions[n]],true);
+  html+=related(tr('使用此定义的陈述','Statements using this definition'),x.uses,true);
+ }
+ $('entry').innerHTML=html;bind($('entry'));source(n);selectCurrent();
+ document.title=short(n)+' · Hoffman · Lean 4';
+}
+function init(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';$('language').textContent=tr('English','中文');
+ $('title').textContent=tr('Hoffman 符号矩阵猜想 · 证明导读','Hoffman’s switching problem');
+ $('summary').textContent=tr('150 个定理入口  ·  204 个定义  ·  78 个模块  ·  离线查阅','150 theorem entries  ·  204 definitions  ·  78 modules  ·  Offline reader');
+ $('q').placeholder=tr('搜索名称、内容或编号，如 T3','Search names, text or T3');$('q').setAttribute('aria-label',$('q').placeholder);
+ $('clear').textContent=tr('清除筛选','Clear filters');$('scope').setAttribute('aria-label',tr('筛选范围','Scope'));
+ $('foot').textContent=tr('本页展示已检查的源码与依赖关系。切换到 Lean 环境可独立复现证明。外部链接指向 Zenodo 预印本。','This view displays checked source and references. Use the Lean project to replay the proofs. The external link opens the Zenodo preprint.');
+ const prev=$('scope').value||'any';$('scope').innerHTML=Object.keys(groups).map(k=>'<option value="'+k+'">'+group(k)+'</option>').join('');$('scope').value=prev;
+ $('route').innerHTML=route.map(([ref,zh,en,n])=>btn(n,'<small>'+ref+'</small>'+tr(zh,en))).join('');bind($('route'));hits();render();
+}
+$('scope').onchange=hits;$('q').oninput=hits;$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';init()};
+$('clear').onclick=()=>{$('q').value='';$('scope').value='any';hits()};
+addEventListener('hashchange',()=>{render();if(innerWidth>900&&scrollY>$('entry').offsetTop)scrollTo(0,$('entry').offsetTop-10)});
+init();
+</script>
+</body>
+</html>

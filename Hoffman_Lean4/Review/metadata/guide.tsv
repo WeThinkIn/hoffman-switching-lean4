@@ -1,0 +1,151 @@
+theorem	paper	en	zh
+Hoffman.anchors	L12	Pass from representative classes to bounded anchors	从代表类选取有界锚点
+Hoffman.uniformStep	T2	Combine the selector, obstruction, compression and local shift	拼合选择、障碍、压缩与局部平移
+Hoffman.monotoneStep	T1, (20)	Take the supremum of sublevel optima and zero	对次水平集上的最优值与零取上确界
+Hoffman.Alg.certified	T2	Certify output, retention, cost and a uniform bound for one run	同一次运行的输出、保留列、成本与统一界
+Hoffman.Alg.realUniform	T2	Encode a real sign matrix as a Boolean oracle	把实符号矩阵编码为布尔输入
+Hoffman.cloud	L10	Extend the matrix by simultaneous majority labels	引入同时满足多数条件的辅助标号
+Hoffman.compress	L4	Extend a short test using nearly constant columns	用近乎恒定的列延拓小规模检验
+Hoffman.Alg.reads	L5	Bound the number of indexed entry reads	给出按下标读取矩阵元的次数上界
+Hoffman.Alg.cutCorrect	L5–7	Verify the maximizing row and the retained half	验证最大少数派行和保留半数的操作
+Hoffman.Alg.voteCorrect	L5–7	Identify the list vote with the finite-set vote	把列表投票与集合投票对应起来
+Hoffman.descent	§5	Remove one negative direction for a finite alphabet	在有限字母表下逐次消去一个负方向
+Hoffman.Eff.anchors	L12, A	Select anchors at a controlled grid scale	在可控网格尺度上选择锚点
+Hoffman.Eff.base	P14, A	Absorb the base error by a specified shift	用指定平移量吸收基步误差
+Hoffman.Eff.cloud	L10, A	Construct majority representatives on a rational grid	在有理网格上构造多数代表
+Hoffman.Eff.inductionStep	§5, A	Update test order and shift by one descent step	一次降阶后更新检验阶数与平移量
+Hoffman.Eff.fitting	L13, A	Fit the representative columns with explicit parameters	以显式参数拟合代表列
+Hoffman.Eff.gap	A.1	Turn an integer witness into a negative energy gap	由整数见证得到严格为负的能量间隔
+Hoffman.Eff.gridFacts	A	Check the grid cardinality, membership and entry bound	核对网格大小、成员资格与数值范围
+Hoffman.Eff.localGrid	T3, A	Globalize local inertia tests with the computed shift	用显式常数把局部惯性检验推至整体
+Hoffman.Eff.answerStep	T1, (18)	Make a monotone real envelope from integer estimates	由整数估计构造实数域上的单调上界
+Hoffman.Eff.newGrid	A.3	Control the grid after reducing a negative direction	控制消去一个负方向后的新网格
+Hoffman.Eff.programStep	T2, (17)	Combine the small- and large-order estimates	合并小阶与大阶两种估计
+Hoffman.Eff.twoColors	P14, A	Produce a large homogeneous set in a binary coloring	用二着色得到足够大的齐次集
+Hoffman.Eff.effective	T2	Certify the actual program against the integer bound	用整数上界验证实际程序
+Hoffman.Eff.hoffman	T1, (18)	Prove the specified monotone sublevel bound	证明指定的单调次水平集上界
+Hoffman.Eff.retained	L7	Bound the retained set and its exceptional entries	估计保留列数量和例外项
+Hoffman.Eff.rounding	L11, A	Transfer short PSD tests at the specified rounding scale	在指定舍入尺度上传递小阶半正定检验
+Hoffman.Eff.stability	L11, A	Use the energy gap to rule out a negative direction	借助能量间隔排除负方向
+Hoffman.Eff.switched	T2, (12)	Rescale the switched test matrix back to an eigenvalue	将切换检验矩阵的界还原为特征值界
+Hoffman.Eff.patternBound	L6	Compute a sufficient forbidden-pattern size	给出足以排除三角构型的大小
+Hoffman.Eff.columnBound	L4	Compute a sufficient number of retained columns	计算压缩所需的保留列数
+Hoffman.Eff.newTypes	A.3	Count the types created by a single reduction	计算一步消元后产生的类型数
+Hoffman.Eff.witness	L19	Find a bounded integer negative witness	构造有界整数负方向见证
+Hoffman.Five.polynomials	P18	Classify the five-cycle characteristic polynomials	分类五环及其更新矩阵的特征多项式
+Hoffman.Five.tight	P18	Separate the optimal word from the rule's word	区分最优符号向量与算法返回的向量
+Hoffman.Five.spectra	P18	Locate the third roots with multiplicity	按重数确定各多项式的第三大根
+Hoffman.frame	L13	Build the orthogonal frame of column differences	由列差构造正交标架
+Hoffman.explicitMinimum	(1)	State both attained minima with the Hermitian spectrum	用厄米谱写出两个可达最小值
+Hoffman.localTheorem	T3, (10)	Complete the qualitative local-to-global shift	完成定性局部到整体的谱平移结论
+Hoffman.uniform	T2	Choose signs before the index and threshold	在指标和阈值之前选择符号
+Hoffman.refinement	T1	Add monotonicity and the nonpositive branch	强化为非减且非正半轴为零的上界
+Hoffman.hoffman	T1	Prove the original pointwise inequality	证明原问题的逐点不等式
+Hoffman.rankOne	(1), T1	Give the attaining rank-one formulation	给出由符号向量实现的秩一更新形式
+Hoffman.obstruction	L6	Exclude triangular patterns by negative inertia	用负惯性指标排除三角构型
+Hoffman.oddSimple	P17	Force odd order and simplicity at an odd integer root	奇整数根迫使矩阵阶数为奇数且该根为单根
+Hoffman.principal	T3	Use injective principal tests and ordered eigenvalues	用不重复主子矩阵和有序特征值检验
+Hoffman.profiles	P14	Bound the number of discrepancies per row	约束每行的差异项数
+Hoffman.Alg.fromRetention	T2	Deduce a spectral bound from retained columns	由保留列推出谱界
+Hoffman.project	L13	Construct a PSD fit from the frame	由标架构造半正定拟合矩阵
+Hoffman.ramsey	§4	Find homogeneous sets over a finite alphabet	在有限字母表中寻找齐次集
+Hoffman.Alg.homogeneous	L5	Certify the homogeneous initial list	验证初始列表的齐次性
+Hoffman.Alg.retained	L7	Control columns by excluding the obstruction	排除三角构型后控制剩余列
+Hoffman.rounding	L11	Transfer PSD by averaging over representatives	通过对代表类取平均传递半正定性
+Hoffman.selector	§3	Build a choice-based selector independently of spectral parameters	构造不使用谱参数的选择函数
+Hoffman.spectral	(5)	Compare ordered eigenvalues with shifted negative index	把有序特征值不等式转换成负惯性指标界
+Hoffman.updateMonotone	P17	Show rank-one addition cannot lower a fixed eigenvalue	证明半正定秩一更新不降低对应特征值
+Hoffman.strictOdd	P17	Get strict increase at odd integer eigenvalues	证明奇整数特征值处最小值严格增大
+Hoffman.switching	(1)	Conjugate a diagonal switch into a rank-one update	把对角切换共轭成秩一更新
+Hoffman.minimum	(1)	Show the finite infimum is attained	证明有限下确界可达
+Hoffman.zeroColumn	(19)	Use any column when the input eigenvalue is nonpositive	输入特征值非正时取任意列
+HoffmanRoots.ordered	B	Match the sorted characteristic roots and the ordered spectrum	对应特征根降序表与有序谱
+HoffmanRoots.byRoots	T1, B	Read the entire claim without project definitions	不引入项目定义直接阅读完整命题
+HoffmanExamples.allIndices	T2	Keep one word and cost for all real thresholds	所有实阈值共用一组符号和一次查询成本
+HoffmanExamples.cycleInterval	P18	Isolate the unique cubic root in (1,2)	用有理端点隔离区间内唯一的三次根
+HoffmanExamples.sublevel	T1	Attain both minima with the explicit real bound	用显式实函数控制两个可达最小值
+HoffmanExamples.third	T1	Specialize to index three in arbitrary order	将全阶结果专门化到第三大特征值
+HoffmanExamples.lowerAtOne	P18	Force every answer at 1 above 16/15	证明任何答案在 1 处都超过 16/15
+HoffmanExamples.programAtThree	T2	Bound cost and output at the third index	第三个指标下的查询成本与输出界
+FixedParameters.linearReads	C8	Bound the reads for any supplied sample length	任意指定样本长度下的线性查询界
+FixedParameters.output	C8	Check sign membership and output length	核对符号取值与输出长度
+FixedParameters.linearSelector	C8	Instantiate the fixed parameters and bound the selected value	代入固定参数并控制所选向量的谱值
+Decomposition.finiteAlphabet	T3	Produce the PSD matrix, negative directions and sparse error	给出半正定矩阵、负方向和稀疏误差
+Decomposition.onGrid	T3, A	Keep the explicit grid parameters for the whole split	分解中保留网格情形的显式参数
+Decomposition.principalTests	T3, (7)	Remove repetitions from coordinate pullbacks	将允许重复的坐标拉回化为普通主子矩阵
+Decomposition.forcesShift	T3, (10)	Obtain the inertia shift from the sparse split	由稀疏分解推出惯性平移
+GraphSwitching.identity	C9	Verify the crossing-edge complement identity	验证跨割边取补所对应的切换恒等式
+GraphSwitching.graphBound	C9	Give an attained adjacency minimum and the Seidel shift	给出邻接矩阵最小值及塞德尔矩阵平移
+GraphSwitching.diagonalBounds	C9	Bound the spectral effect of independent diagonal signs	控制自由对角符号对谱的影响
+GraphSwitching.transfer	C9	Pass a graph bound back to sign matrices with additive cost 2	把图上的界加 2 后传回符号矩阵
+ZeroExample.columnOptimal	(19)	Every column attains the minimum at zero	输入对应特征值为零时每列均最优
+ZeroExample.four	§3.4	Separate the rule from the zero-branch optimum in order four	四阶例子区分选择算法与零点最优解
+Divisibility.integralHalf	P17	Show half of each updated root is an algebraic integer	证明更新矩阵每个实根的一半是代数整数
+Divisibility.strict	P17	Exclude equality by algebraic integrality	用代数整性排除等号
+Simultaneous.noCommon	P15	Exclude a simultaneous minimizer for every order at least two	排除二阶及以上的共同极小化向量
+Threshold.inertia	P16	Use a solvable system at possibly singular inertia thresholds	在可能奇异的阈值处使用可解线性系统
+Threshold.atThreshold	P16	Cover the two interlacing cases and the gap for one update	单个更新的交错情形和谱隙检验
+Threshold.minimumTest	P16	Test feasibility after minimizing over all sign vectors	对所有符号向量取最小值后的可行性检验
+HoffmanReview.keepMajority_eq	§3	Iterate the full majority step in the qualitative proof	反复应用保留整个多数类的操作
+HoffmanReview.retained_size	§3	Bound the loss after any number of full majority steps	估计多轮完整多数选择后的集合大小
+HoffmanReview.fixedRun_eq	C8	Match fixed-parameter output and cost in both branches	核对固定参数算法两个分支的输出和成本
+HoffmanReview.fixedWord_eq	C8	Decode the same real signs from either implementation	从两种实现解码出相同实符号向量
+HoffmanReview.parameters_eq	C8	Recover the original sample length and spectral cap	恢复原样本长度和谱上界
+HoffmanReview.fixedExact	C8	Keep the exact linear coefficient and bounds without self-recursion	无自递归地保留线性系数与完整数值界
+HoffmanReview.linearCost	C8	Choose all constants before the matrix order	先于矩阵阶数选定所有常数
+HoffmanReview.missesSomeRank	P15	Give a strictly suboptimal rank for every proposed word	证明每个符号向量都至少在一个指标上严格次优
+HoffmanReview.Constants.doubledBudget	A.1	Solve the repeated squaring and doubling formula	给出反复平方再翻倍的闭式
+HoffmanReview.Constants.width_eq	L19	Express witness width as a sum of prefix products	把见证宽度写成前缀乘积之和
+HoffmanReview.Constants.growth_eq	A.2	Identify one step of the scale growth rule	核对尺度增长的一步公式
+HoffmanReview.Constants.scale_eq	A.2	Compute each scale as a finite iterate	以有限次函数迭代表示每一尺度
+HoffmanReview.Constants.tests_eq	A.2	Maximize test orders over the same scales	在相同尺度上取最大检验阶数
+HoffmanReview.Constants.shift_eq	A.2	Recover the row-discrepancy shift	还原由行差异界得到的平移量
+HoffmanReview.Constants.nextPair_eq	A.3	Update both budgets from one pair	用同一对旧参数计算两个新参数
+HoffmanReview.Constants.levels_eq	A.3, (42)	Sum test orders and maximize shifts on one path	沿同一条有限路径求阶数和与最大平移量
+HoffmanReview.Constants.bound_eq	(17)	Preserve the exact integer ceiling	保持原始整数上界完全相同
+HoffmanReview.fiveCycle	P18	Prove the input value and uniqueness of the root in (1,2)	验证输入谱值和目标三次根的唯一性
+HoffmanReview.optimum_vs_rule	P18	Compare the optimum, isolating interval, bits and reads	并列最优值、隔离区间、返回符号和读取次数
+HoffmanReview.lowerAtOne	P18	Obtain the exact cubic lower bound for arbitrary answers	任意候选函数在 1 处都不小于指定三次根
+HoffmanReview.beta_three	(20), P18	Transfer the lower endpoint to the least monotone answer	把有理数下界传给最小非负非减上界
+HoffmanReview.localFromSplit	T3	Use the decomposition to supply the quantitative local input	由稀疏分解提供定量局部结论
+HoffmanReview.effectiveFromSplit	T2	Feed the local split into the program proof	将局部分解接入算法证明
+HoffmanReview.witnessAt	T1, T2	Show which sign vector works on each half-line	明确两段阈值各自采用的符号向量
+HoffmanReview.fromDecomposition	T1–3	Reach both attained minima from the sparse decomposition	从稀疏分解推出两个可达最小值的显式界
+HoffmanReview.beta_isLUB	(20)	Justify the finite supremum even on an empty sublevel	证明加入零后上确界总是有限
+HoffmanReview.beta_mono	(20)	Compare nested sublevel sets	通过次水平集包含关系得到单调性
+HoffmanReview.beta_least	(20)	Establish minimality in the pointwise order on functions	确立非负非减上界中的逐点最小性
+HoffmanReview.beta_le_majorant	(18), (20)	Compare the intrinsic and constructive envelopes	比较内禀上界和构造上界
+HoffmanReview.beta_zero	(20)	Identify the whole nonpositive branch	确定整个非正半轴上的值
+HoffmanReview.graphComparison	C9	Compare the graph and matrix thresholds in both directions	双向比较图与矩阵的阈值界
+HoffmanReview.negativeCount_eq	(4)	Count negative roots with multiplicity in an eigenbasis	按重数统计特征基中的严格负根
+HoffmanReview.inertia_iff	(4)	Equate the coefficient test and actual negative inertia	证明系数空间检验与负惯性指标界等价
+HoffmanReview.sparseSplit_iff	(8)–(9)	Translate to Mathlib PSD and symmetric row error bounds	改写为 Mathlib 半正定性和对称误差行界
+HoffmanReview.principal_iff	(7)	Use negative root counts on ordinary principal submatrices	改用普通主子矩阵的负根计数
+HoffmanReview.shift_from_split	(10)	Infer the shifted count from the decomposition	从分解推得平移后的负根数界
+HoffmanReview.localInertia	T3	State the finite-alphabet theorem with only two project definitions	仅用两个项目定义陈述有限字母表定理
+HoffmanReview.gridInertia	T3, A	Keep the explicit grid formula and the same two row budgets	给出显式网格公式及两种行界的共同常数
+HoffmanReview.sublevel_iff_inertia	(5)	Translate a sublevel inequality into a count for tI − R	把次水平集条件化为 tI − R 的负根计数
+HoffmanReview.Selector.record_eq	L5	Identify the recording loop with the recursive program	将前向记录循环与递归程序对应
+HoffmanReview.Selector.start_eq	L5	Preserve the first majority list and cost	保持初始多数列表及其成本
+HoffmanReview.Selector.chooseRow_eq	§3.2	Verify the first maximizing row by a right fold	用右折叠验证首个最大化行
+HoffmanReview.Selector.cut_eq	§3.2	Preserve the truncated majority and cost	保持截断多数列表及其成本
+HoffmanReview.Selector.rounds_eq	§3.2	Iterate the cut and accumulate reads	迭代执行截取并累加读取次数
+HoffmanReview.Selector.finish_eq	§3.2	Finish with the same list and cost	得到相同的最终列表与累计成本
+HoffmanReview.Selector.run_eq	T2	Prove equality of ordered output and exact read count	证明有序输出和精确读取次数都相同
+HoffmanReview.atRank_iff	B	Bridge roots to the core on valid indices	在有效指标上对接有序特征根和核心定义
+HoffmanReview.symmetric_iff	(1)	Pass between transpose and entrywise symmetry	转换转置对称性与逐项对称性
+HoffmanReview.sameValues	(1)	Identify full candidate sets before taking minima	先证明全部候选值集合一致
+HoffmanReview.commonMinimum	(1)	Show the two minima have a common attained value	证明两个最小值一致且可达
+HoffmanReview.pointwise_iff	T1	Translate both ways for each arbitrary function	对每一个固定的任意函数双向转换命题
+HoffmanReview.hoffman	T1	One nondecreasing function bounds both attained minima	两个最小值都由同一非减函数控制
+HoffmanReview.gapTest	P16	Test one update in the spectral gap, allowing singularity	在谱隙中检验单个更新并允许奇异情形
+HoffmanReview.minimumInGap	P16	Test a sign minimizer without using an inverse	不用逆矩阵检验是否存在满足界的符号向量
+HoffmanReview.columnAtZero	(19)	Identify the optimizer at a zero input eigenvalue	给出零特征值处的最优列向量
+HoffmanReview.arithmetic	P17	Combine monotonicity, integrality after division by two and odd-root simplicity	合并单调性、除二后的代数整性与奇整数单根结论
+HoffmanReview.majorant_eq	(18)	Identify both real-valued bounds as functions	证明两种实函数上界逐点相同
+HoffmanReview.explicit	T1	Retain the exact threshold function with finite formulas	用有限表达式保留同一个显式阈值函数
+HoffmanReview.word_eq	T2	Identify the returned word on every input	识别每个输入上实际解码的符号向量
+HoffmanReview.algorithm	T2	Give indexed Boolean input, exact cost model and integer thresholds	布尔输入、查询次数模型与正整数阈值
+HoffmanReview.allIndices	T2	Preserve the full real-input contract including length and cost	保留实矩阵输入下的完整结论、长度和成本
+HoffmanReview.select_bound	T2	Separate the chosen word and spectral cap from the bookkeeping	明确所选向量及其谱界
+HoffmanReview.oneChoice	T2	Make the order of the existential and universal quantifiers visible	直接展示选择函数、矩阵、指标和阈值的量词顺序

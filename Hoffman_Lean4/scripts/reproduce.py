@@ -12,6 +12,7 @@ import subprocess
 import sys
 import zipfile
 
+from build_indices import build as check_indices
 from proof_data import (AUDITS, P, ROOT, inspect_modules, inventory, metric, modules,
                         parse_axioms, pretty, read_json)
 from rebuild_baseline import compare
@@ -60,7 +61,8 @@ def audit(mods, env):
     raw = run_lean("Review/scripts/definition_closure.lean", env)
     graph = metric([json.loads(line) for line in raw.splitlines()], info)
     require(graph == read_json(P / "Review/verification/StatementDefinitions.json"), JSON_ERROR)
-    note(f"Recomputed the statement dependencies of all {len(reports)} endpoints.")
+    check_indices(records, info, graph)
+    note(f"Recomputed the reading indices and statement dependencies of all {len(reports)} endpoints.")
     return records, info, graph
 
 
