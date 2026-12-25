@@ -5,6 +5,8 @@ message: >-
 type: software
 license: Apache-2.0
 title: "Hoffman's switching problem for symmetric sign matrices in Lean 4"
+repository-code: "https://github.com/WeThinkIn/hoffman-switching-lean4"
+url: "https://github.com/WeThinkIn/hoffman-switching-lean4"
 authors:
   - family-names: Liu
     given-names: ZhiPeng

@@ -7,6 +7,8 @@
 
 **ZhiPeng Liu and Jue Ding** · [Zenodo preprint, 24 December 2026](https://zenodo.org/records/25594660) · [中文导读](Hoffman_Lean4/Review/REVIEW_GUIDE.zh-CN.md) · [Reproduce](Hoffman_Lean4/REPRODUCE.md)
 
+[Download the bilingual reader](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4-Reader.html) · [Source ZIP](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4.zip) · [Verification report](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4-verification.json) · [Release and checksums](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/tag/local-lean4331-reproduction-20261225)
+
 This repository contains the Lean 4 proof of Hoffman's switching inequality for **every positive index**, including arbitrary signs on the diagonal. It preserves all 70 Lean files of the original supplement and adds a reading edition. Each change of mathematical language is supported by a Lean proof. The paper is available at [Zenodo 25594660](https://zenodo.org/records/25594660).
 
 **Start with the statement.** Compare the [11-line statement and proof](Hoffman_Lean4/Review/Lean/ReviewStatement.lean#L136-L146) with the [original formulation using only characteristic roots and matrices](Hoffman_Lean4/HoffmanRoots.lean#L38-L96). The [first downstream check](Hoffman_Lean4/tests/Contracts.lean) uses the concise theorem directly at the original type.
@@ -56,6 +58,15 @@ Seven original recursive definitions now have [proved finite formulas or loop de
 ## Reproduce from the repository root
 
 Install Git, Python 3.10+ and [Lean 4.33.1 with Lake](https://lean-lang.org/install/). For an offline run install the toolchain beforehand. The nine external source snapshots are included. No model, private data or Python packages are required.
+
+Clone the [verified release](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/tag/local-lean4331-reproduction-20261225) or unpack the source ZIP. To clone it, run
+
+~~~sh
+git clone --branch local-lean4331-reproduction-20261225 https://github.com/WeThinkIn/hoffman-switching-lean4.git
+cd hoffman-switching-lean4
+~~~
+
+From that directory, check the files and then the complete proof. Both commands work without a network connection.
 
 ~~~sh
 python3 -B Hoffman_Lean4/scripts/reproduce.py --files-only

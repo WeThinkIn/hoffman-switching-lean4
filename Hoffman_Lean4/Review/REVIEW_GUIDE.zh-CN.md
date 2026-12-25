@@ -2,6 +2,8 @@
 
 [Zenodo 预印本](https://zenodo.org/records/25594660) · [离线阅读页](Reader.html) · [原始题面](../HoffmanRoots.lean#L38-L96) · [定理索引](../THEOREM_INDEX.md) · [验证命令](../REPRODUCE.md)
 
+在 GitHub 上阅读时，可直接[下载中英双语阅读页](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4-Reader.html)。将 HTML 文件保存到本地，用浏览器打开，在搜索框输入 `T1` 或 `hoffman`，即可对照原命题、精简陈述和证明源码。阅读页可以离线使用，无需安装 Lean。要独立检验证明，使用[同一版本的完整代码与校验清单](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/tag/local-lean4331-reproduction-20261225)。
+
 如果只想先核对猜想本身，请从 [`HoffmanReview.hoffman`](Lean/ReviewStatement.lean#L136-L146) 开始。这条定理的陈述只用到本项目的三个定义，分别是特征根的位置和两种候选值集合。把这三个定义展开后，Lean 可以直接用它证明原附件的字面题面，见 [Contracts.lean 的首个例子](../tests/Contracts.lean)。
 
 ## 一、先检查量词

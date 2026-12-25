@@ -4,6 +4,18 @@
 
 Run the commands below **from the repository root**, the directory with [lakefile.toml](../lakefile.toml). A downloaded source ZIP works without the repository's Git history. Put each independent build in a new directory. The proof has no model or service dependency.
 
+### Get the verified version
+
+The [GitHub release](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/tag/local-lean4331-reproduction-20261225) supplies the source archive, the standalone bilingual reader, a Git bundle, the JSON verification report and a checksum list. Download the five assets together to check the files before extracting them. Use the named ZIP below for this comparison. GitHub also generates its own archives with different directory names.
+
+~~~sh
+sha256sum -c hoffman-switching-lean4-SHA256SUMS.txt
+python3 -m zipfile -e hoffman-switching-lean4.zip .
+cd hoffman-switching-lean4
+~~~
+
+For an offline checkout with the Git history, run `git clone hoffman-switching-lean4.bundle hoffman-switching-lean4` in a fresh directory instead. For just the mathematics, download the [single HTML file](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4-Reader.html) and open it locally.
+
 ## 1. Prepare the tools
 
 Use Git, Python 3.10 or newer, and a native Lean toolchain with Lake and `leanchecker`. Only the Python standard library is used. This procedure has been tested on x86-64 Linux. On Windows, a Linux filesystem inside WSL is a suitable way to preserve executable bits and symbolic links in the upstream trees.

@@ -4,6 +4,8 @@
 
 The three layers of evidence answer different questions. File hashes check which sources were used. The preservation comparison checks the compiled mathematics of the original development. A fresh kernel replay checks the Lean declarations in the full import closure of the new root.
 
+The [release report](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4-verification.json) records a clean source build of the [tagged distribution](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/tag/local-lean4331-reproduction-20261225). Compare its `root_inventory_sha256` with the output of `sha256sum SHA256SUMS` at the repository root. The report is a separate release asset so it can identify every distributed file, including the earlier build record below.
+
 | Record | What to inspect |
 | --- | --- |
 | [ColdBuild.json](ColdBuild.json) | Toolchain, pinned revisions, input hashes, empty build directories, recompiled modules, checked examples and replay result |
