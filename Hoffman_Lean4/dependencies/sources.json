@@ -1,0 +1,159 @@
+{
+  "data": "One unmodified upstream Git source tree and its commit per project. No earlier history, local configuration, credentials or build products.",
+  "lake_manifest_sha256": "d7a84e21cf4b3fafa7f7574b0479bf60ecbf423377586a560cb927dc8da2ce7c",
+  "packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "tree": "f18edc0401eb2459e5241329743eb8626fdff148",
+      "objects": 10303,
+      "contents": {
+        "file": 8990,
+        "executable": 40,
+        "symlink": 2,
+        "tree": 1269
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "pack_bytes": 27984896,
+      "pack_sha256": "c4b1b3ebae538f8312cdde4709d281729f2dc9e4a95dc4e8c7213b56fb89bb4f"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "tree": "52fb5a4067538333f08d2c2c2ee9db16351a3508",
+      "objects": 43,
+      "contents": {
+        "file": 35,
+        "executable": 0,
+        "symlink": 0,
+        "tree": 6
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pack_bytes": 56383,
+      "pack_sha256": "cfb4bdb16906e02d59a990712477afa341efa6c0605669c19bbdfa0d0572c84b"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "tree": "6df26d76c14ef44d6b84a19df906d9116cfe3a50",
+      "objects": 21,
+      "contents": {
+        "file": 15,
+        "executable": 0,
+        "symlink": 0,
+        "tree": 4
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pack_bytes": 17041,
+      "pack_sha256": "ed98293ec225d73e74b5f0246717f309ef8c990393192fb265abe8a1cc50f202"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "tree": "0330ba38791d120e992fd635f4198dd4f845f8d1",
+      "objects": 71,
+      "contents": {
+        "file": 56,
+        "executable": 0,
+        "symlink": 0,
+        "tree": 13
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pack_bytes": 116547,
+      "pack_sha256": "b66349335656e9e7c92673fd38c3cb40c9be528a22bd050ad1cc0cf3e00d7a20"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "tree": "6848bab13b5769926e47be1c768b9c3cad3e0d41",
+      "objects": 129,
+      "contents": {
+        "file": 111,
+        "executable": 0,
+        "symlink": 0,
+        "tree": 17
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pack_bytes": 2416325,
+      "pack_sha256": "8c77deeec9d738a2e132ecd04717ed6b975778f15051bb293807c8cd2238921f"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "tree": "b2a7fa8f458d93951096c5c16da08fbfab393c85",
+      "objects": 287,
+      "contents": {
+        "file": 258,
+        "executable": 0,
+        "symlink": 0,
+        "tree": 27
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pack_bytes": 288317,
+      "pack_sha256": "1d8d6cc9d4ed86b7d7622aaf3c86f7f239efac3de1c6426b9ca0ae14963409da"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "tree": "1e857c2d945d9f5757b39cd2a2be1ed1ea94c82c",
+      "objects": 42,
+      "contents": {
+        "file": 35,
+        "executable": 0,
+        "symlink": 0,
+        "tree": 5
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pack_bytes": 40280,
+      "pack_sha256": "6144dea55e8c31b8ab00f16b7d7791ab416bb12db66dd2ed0eccdfcbd2377a3d"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "tree": "5a1de86f7997958aaffec998882c29006b688d1e",
+      "objects": 342,
+      "contents": {
+        "file": 285,
+        "executable": 4,
+        "symlink": 1,
+        "tree": 51
+      },
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pack_bytes": 436975,
+      "pack_sha256": "bb4083211ea26d108122d953d8a89b3e6966a06a830d9d5af3e62c0c325a42f6"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "tree": "34330f4c97f983d6b2dcb6d1de73941d76f0d336",
+      "objects": 18,
+      "contents": {
+        "file": 12,
+        "executable": 0,
+        "symlink": 0,
+        "tree": 4
+      },
+      "license": "MIT",
+      "license_sha256": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+      "pack_bytes": 25886,
+      "pack_sha256": "d4db46b4a460142fdc590c9db1ff5936725007794e3dc1f1c18f6e638bab216e"
+    }
+  ]
+}

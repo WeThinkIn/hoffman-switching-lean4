@@ -1,0 +1,2359 @@
+{
+  "distinct_names": 1147,
+  "endpoints": {
+    "Decomposition.finiteAlphabet": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 125,
+      "line": 90,
+      "module": "examples.Decomposition",
+      "path": "examples/Decomposition.lean"
+    },
+    "Decomposition.forcesShift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 249,
+      "line": 225,
+      "module": "examples.Decomposition",
+      "path": "examples/Decomposition.lean"
+    },
+    "Decomposition.onGrid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 200,
+      "line": 161,
+      "module": "examples.Decomposition",
+      "path": "examples/Decomposition.lean"
+    },
+    "Decomposition.principalTests": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 221,
+      "line": 208,
+      "module": "examples.Decomposition",
+      "path": "examples/Decomposition.lean"
+    },
+    "Divisibility.integralHalf": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 37,
+      "line": 15,
+      "module": "examples.Divisibility",
+      "path": "examples/Divisibility.lean"
+    },
+    "Divisibility.strict": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 59,
+      "line": 40,
+      "module": "examples.Divisibility",
+      "path": "examples/Divisibility.lean"
+    },
+    "FixedParameters.linearReads": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 73,
+      "line": 49,
+      "module": "examples.FixedParameters",
+      "path": "examples/FixedParameters.lean"
+    },
+    "FixedParameters.linearSelector": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 200,
+      "line": 169,
+      "module": "examples.FixedParameters",
+      "path": "examples/FixedParameters.lean"
+    },
+    "FixedParameters.output": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 84,
+      "line": 75,
+      "module": "examples.FixedParameters",
+      "path": "examples/FixedParameters.lean"
+    },
+    "GraphSwitching.diagonalBounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 215,
+      "line": 178,
+      "module": "examples.GraphSwitching",
+      "path": "examples/GraphSwitching.lean"
+    },
+    "GraphSwitching.graphBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 133,
+      "line": 114,
+      "module": "examples.GraphSwitching",
+      "path": "examples/GraphSwitching.lean"
+    },
+    "GraphSwitching.identity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 62,
+      "line": 48,
+      "module": "examples.GraphSwitching",
+      "path": "examples/GraphSwitching.lean"
+    },
+    "GraphSwitching.transfer": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 226,
+      "line": 218,
+      "module": "examples.GraphSwitching",
+      "path": "examples/GraphSwitching.lean"
+    },
+    "Hoffman.Alg.certified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 20,
+      "line": 10,
+      "module": "HoffmanCertified",
+      "path": "Lean/HoffmanCertified.lean"
+    },
+    "Hoffman.Alg.cutCorrect": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 102,
+      "line": 73,
+      "module": "HoffmanCut",
+      "path": "Lean/HoffmanCut.lean"
+    },
+    "Hoffman.Alg.fromRetention": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 113,
+      "line": 87,
+      "module": "HoffmanProgramBound",
+      "path": "Lean/HoffmanProgramBound.lean"
+    },
+    "Hoffman.Alg.homogeneous": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 132,
+      "line": 110,
+      "module": "HoffmanRecord",
+      "path": "Lean/HoffmanRecord.lean"
+    },
+    "Hoffman.Alg.reads": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 104,
+      "line": 85,
+      "module": "HoffmanCost",
+      "path": "Lean/HoffmanCost.lean"
+    },
+    "Hoffman.Alg.realUniform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 46,
+      "line": 23,
+      "module": "HoffmanCertified",
+      "path": "Lean/HoffmanCertified.lean"
+    },
+    "Hoffman.Alg.retained": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 137,
+      "line": 116,
+      "module": "HoffmanRetention",
+      "path": "Lean/HoffmanRetention.lean"
+    },
+    "Hoffman.Alg.voteCorrect": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 115,
+      "line": 104,
+      "module": "HoffmanCut",
+      "path": "Lean/HoffmanCut.lean"
+    },
+    "Hoffman.Eff.anchors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 43,
+      "line": 23,
+      "module": "HoffmanEAnchors",
+      "path": "Lean/HoffmanEAnchors.lean"
+    },
+    "Hoffman.Eff.answerStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 73,
+      "line": 47,
+      "module": "HoffmanEMajorant",
+      "path": "Lean/HoffmanEMajorant.lean"
+    },
+    "Hoffman.Eff.base": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 33,
+      "line": 19,
+      "module": "HoffmanEBase",
+      "path": "Lean/HoffmanEBase.lean"
+    },
+    "Hoffman.Eff.cloud": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 26,
+      "line": 8,
+      "module": "HoffmanECloud",
+      "path": "Lean/HoffmanECloud.lean"
+    },
+    "Hoffman.Eff.columnBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 54,
+      "line": 30,
+      "module": "HoffmanETests",
+      "path": "Lean/HoffmanETests.lean"
+    },
+    "Hoffman.Eff.effective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 13,
+      "line": 12,
+      "module": "HoffmanEResult",
+      "path": "Lean/HoffmanEResult.lean"
+    },
+    "Hoffman.Eff.fitting": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 64,
+      "line": 33,
+      "module": "HoffmanEFitting",
+      "path": "Lean/HoffmanEFitting.lean"
+    },
+    "Hoffman.Eff.gap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 43,
+      "line": 15,
+      "module": "HoffmanEGap",
+      "path": "Lean/HoffmanEGap.lean"
+    },
+    "Hoffman.Eff.gridFacts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 25,
+      "line": 7,
+      "module": "HoffmanEGrid",
+      "path": "Lean/HoffmanEGrid.lean"
+    },
+    "Hoffman.Eff.hoffman": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 17,
+      "line": 16,
+      "module": "HoffmanEResult",
+      "path": "Lean/HoffmanEResult.lean"
+    },
+    "Hoffman.Eff.inductionStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 48,
+      "line": 8,
+      "module": "HoffmanEDescent",
+      "path": "Lean/HoffmanEDescent.lean"
+    },
+    "Hoffman.Eff.localGrid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 24,
+      "line": 19,
+      "module": "HoffmanELocal",
+      "path": "Lean/HoffmanELocal.lean"
+    },
+    "Hoffman.Eff.newGrid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 105,
+      "line": 58,
+      "module": "HoffmanENewGrid",
+      "path": "Lean/HoffmanENewGrid.lean"
+    },
+    "Hoffman.Eff.newTypes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 44,
+      "line": 15,
+      "module": "HoffmanETypes",
+      "path": "Lean/HoffmanETypes.lean"
+    },
+    "Hoffman.Eff.patternBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 26,
+      "line": 12,
+      "module": "HoffmanETests",
+      "path": "Lean/HoffmanETests.lean"
+    },
+    "Hoffman.Eff.programStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 41,
+      "line": 20,
+      "module": "HoffmanEProgram",
+      "path": "Lean/HoffmanEProgram.lean"
+    },
+    "Hoffman.Eff.retained": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 142,
+      "line": 124,
+      "module": "HoffmanERetention",
+      "path": "Lean/HoffmanERetention.lean"
+    },
+    "Hoffman.Eff.rounding": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 128,
+      "line": 104,
+      "module": "HoffmanERounding",
+      "path": "Lean/HoffmanERounding.lean"
+    },
+    "Hoffman.Eff.stability": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 68,
+      "line": 55,
+      "module": "HoffmanEStability",
+      "path": "Lean/HoffmanEStability.lean"
+    },
+    "Hoffman.Eff.switched": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 100,
+      "line": 92,
+      "module": "HoffmanESwitched",
+      "path": "Lean/HoffmanESwitched.lean"
+    },
+    "Hoffman.Eff.twoColors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 93,
+      "line": 87,
+      "module": "HoffmanERamsey",
+      "path": "Lean/HoffmanERamsey.lean"
+    },
+    "Hoffman.Eff.witness": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 228,
+      "line": 199,
+      "module": "HoffmanEWitness",
+      "path": "Lean/HoffmanEWitness.lean"
+    },
+    "Hoffman.Five.polynomials": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 200,
+      "line": 185,
+      "module": "HoffmanFivePolys",
+      "path": "Lean/HoffmanFivePolys.lean"
+    },
+    "Hoffman.Five.spectra": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 118,
+      "line": 71,
+      "module": "HoffmanFiveRoots",
+      "path": "Lean/HoffmanFiveRoots.lean"
+    },
+    "Hoffman.Five.tight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 60,
+      "line": 25,
+      "module": "HoffmanFiveResult",
+      "path": "Lean/HoffmanFiveResult.lean"
+    },
+    "Hoffman.anchors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 280,
+      "line": 239,
+      "module": "HoffmanAnchor",
+      "path": "Lean/HoffmanAnchor.lean"
+    },
+    "Hoffman.cloud": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 289,
+      "line": 272,
+      "module": "HoffmanCloud",
+      "path": "Lean/HoffmanCloud.lean"
+    },
+    "Hoffman.compress": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 268,
+      "line": 239,
+      "module": "HoffmanCompress",
+      "path": "Lean/HoffmanCompress.lean"
+    },
+    "Hoffman.descent": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 279,
+      "line": 268,
+      "module": "HoffmanDescent",
+      "path": "Lean/HoffmanDescent.lean"
+    },
+    "Hoffman.explicitMinimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 73,
+      "line": 9,
+      "module": "HoffmanLiteral",
+      "path": "Lean/HoffmanLiteral.lean"
+    },
+    "Hoffman.frame": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 211,
+      "line": 187,
+      "module": "HoffmanFrame",
+      "path": "Lean/HoffmanFrame.lean"
+    },
+    "Hoffman.hoffman": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 53,
+      "line": 48,
+      "module": "HoffmanMain",
+      "path": "Lean/HoffmanMain.lean"
+    },
+    "Hoffman.localTheorem": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 37,
+      "line": 36,
+      "module": "HoffmanMain",
+      "path": "Lean/HoffmanMain.lean"
+    },
+    "Hoffman.minimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 68,
+      "line": 62,
+      "module": "HoffmanSwitch",
+      "path": "Lean/HoffmanSwitch.lean"
+    },
+    "Hoffman.monotoneStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 157,
+      "line": 122,
+      "module": "HoffmanBound",
+      "path": "Lean/HoffmanBound.lean"
+    },
+    "Hoffman.obstruction": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 302,
+      "line": 295,
+      "module": "HoffmanObstruction",
+      "path": "Lean/HoffmanObstruction.lean"
+    },
+    "Hoffman.oddSimple": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 58,
+      "line": 30,
+      "module": "HoffmanParity",
+      "path": "Lean/HoffmanParity.lean"
+    },
+    "Hoffman.principal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 56,
+      "line": 35,
+      "module": "HoffmanPrincipal",
+      "path": "Lean/HoffmanPrincipal.lean"
+    },
+    "Hoffman.profiles": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 178,
+      "line": 152,
+      "module": "HoffmanProfiles",
+      "path": "Lean/HoffmanProfiles.lean"
+    },
+    "Hoffman.project": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 339,
+      "line": 309,
+      "module": "HoffmanProject",
+      "path": "Lean/HoffmanProject.lean"
+    },
+    "Hoffman.ramsey": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 92,
+      "line": 85,
+      "module": "HoffmanRamsey",
+      "path": "Lean/HoffmanRamsey.lean"
+    },
+    "Hoffman.rankOne": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 69,
+      "line": 56,
+      "module": "HoffmanMain",
+      "path": "Lean/HoffmanMain.lean"
+    },
+    "Hoffman.refinement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 45,
+      "line": 44,
+      "module": "HoffmanMain",
+      "path": "Lean/HoffmanMain.lean"
+    },
+    "Hoffman.rounding": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 189,
+      "line": 162,
+      "module": "HoffmanRound",
+      "path": "Lean/HoffmanRound.lean"
+    },
+    "Hoffman.selector": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 222,
+      "line": 211,
+      "module": "HoffmanSelector",
+      "path": "Lean/HoffmanSelector.lean"
+    },
+    "Hoffman.spectral": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 108,
+      "line": 102,
+      "module": "HoffmanSpectral",
+      "path": "Lean/HoffmanSpectral.lean"
+    },
+    "Hoffman.strictOdd": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 90,
+      "line": 78,
+      "module": "HoffmanStrict",
+      "path": "Lean/HoffmanStrict.lean"
+    },
+    "Hoffman.switching": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 45,
+      "line": 19,
+      "module": "HoffmanSwitch",
+      "path": "Lean/HoffmanSwitch.lean"
+    },
+    "Hoffman.uniform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 41,
+      "line": 40,
+      "module": "HoffmanMain",
+      "path": "Lean/HoffmanMain.lean"
+    },
+    "Hoffman.uniformStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 119,
+      "line": 94,
+      "module": "HoffmanBound",
+      "path": "Lean/HoffmanBound.lean"
+    },
+    "Hoffman.updateMonotone": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 35,
+      "line": 24,
+      "module": "HoffmanStrict",
+      "path": "Lean/HoffmanStrict.lean"
+    },
+    "Hoffman.zeroColumn": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 68,
+      "line": 56,
+      "module": "HoffmanZero",
+      "path": "Lean/HoffmanZero.lean"
+    },
+    "HoffmanExamples.allIndices": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 117,
+      "line": 93,
+      "module": "examples.UseTheorems",
+      "path": "examples/UseTheorems.lean"
+    },
+    "HoffmanExamples.cycleInterval": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 175,
+      "line": 134,
+      "module": "examples.UseTheorems",
+      "path": "examples/UseTheorems.lean"
+    },
+    "HoffmanExamples.lowerAtOne": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 68,
+      "line": 62,
+      "module": "examples.UseTheorems",
+      "path": "examples/UseTheorems.lean"
+    },
+    "HoffmanExamples.programAtThree": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 80,
+      "line": 72,
+      "module": "examples.UseTheorems",
+      "path": "examples/UseTheorems.lean"
+    },
+    "HoffmanExamples.sublevel": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 53,
+      "line": 15,
+      "module": "examples.UseTheorems",
+      "path": "examples/UseTheorems.lean"
+    },
+    "HoffmanExamples.third": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 58,
+      "line": 56,
+      "module": "examples.UseTheorems",
+      "path": "examples/UseTheorems.lean"
+    },
+    "HoffmanReview.Constants.bound_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 142,
+      "line": 141,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.doubledBudget": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 35,
+      "line": 29,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.growth_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 63,
+      "line": 61,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.levels_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 133,
+      "line": 124,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.nextPair_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 106,
+      "line": 103,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.scale_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 73,
+      "line": 68,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.shift_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 94,
+      "line": 92,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.tests_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 90,
+      "line": 88,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Constants.width_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 51,
+      "line": 38,
+      "module": "ReviewConstants",
+      "path": "Review/Lean/ReviewConstants.lean"
+    },
+    "HoffmanReview.Selector.chooseRow_eq": {
+      "axioms": [],
+      "last": 88,
+      "line": 82,
+      "module": "ReviewSelector",
+      "path": "Review/Lean/ReviewSelector.lean"
+    },
+    "HoffmanReview.Selector.cut_eq": {
+      "axioms": [],
+      "last": 101,
+      "line": 98,
+      "module": "ReviewSelector",
+      "path": "Review/Lean/ReviewSelector.lean"
+    },
+    "HoffmanReview.Selector.finish_eq": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 129,
+      "line": 126,
+      "module": "ReviewSelector",
+      "path": "Review/Lean/ReviewSelector.lean"
+    },
+    "HoffmanReview.Selector.record_eq": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 59,
+      "line": 57,
+      "module": "ReviewSelector",
+      "path": "Review/Lean/ReviewSelector.lean"
+    },
+    "HoffmanReview.Selector.rounds_eq": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 118,
+      "line": 112,
+      "module": "ReviewSelector",
+      "path": "Review/Lean/ReviewSelector.lean"
+    },
+    "HoffmanReview.Selector.run_eq": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 142,
+      "line": 139,
+      "module": "ReviewSelector",
+      "path": "Review/Lean/ReviewSelector.lean"
+    },
+    "HoffmanReview.Selector.start_eq": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 69,
+      "line": 66,
+      "module": "ReviewSelector",
+      "path": "Review/Lean/ReviewSelector.lean"
+    },
+    "HoffmanReview.algorithm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 70,
+      "line": 55,
+      "module": "ReviewUniform",
+      "path": "Review/Lean/ReviewUniform.lean"
+    },
+    "HoffmanReview.allIndices": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 89,
+      "line": 80,
+      "module": "ReviewUniform",
+      "path": "Review/Lean/ReviewUniform.lean"
+    },
+    "HoffmanReview.arithmetic": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 94,
+      "line": 68,
+      "module": "ReviewThreshold",
+      "path": "Review/Lean/ReviewThreshold.lean"
+    },
+    "HoffmanReview.atRank_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 42,
+      "line": 39,
+      "module": "ReviewStatement",
+      "path": "Review/Lean/ReviewStatement.lean"
+    },
+    "HoffmanReview.beta_isLUB": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 40,
+      "line": 32,
+      "module": "ReviewEnvelope",
+      "path": "Review/Lean/ReviewEnvelope.lean"
+    },
+    "HoffmanReview.beta_le_majorant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 74,
+      "line": 67,
+      "module": "ReviewEnvelope",
+      "path": "Review/Lean/ReviewEnvelope.lean"
+    },
+    "HoffmanReview.beta_least": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 63,
+      "line": 52,
+      "module": "ReviewEnvelope",
+      "path": "Review/Lean/ReviewEnvelope.lean"
+    },
+    "HoffmanReview.beta_mono": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 48,
+      "line": 43,
+      "module": "ReviewEnvelope",
+      "path": "Review/Lean/ReviewEnvelope.lean"
+    },
+    "HoffmanReview.beta_three": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 67,
+      "line": 62,
+      "module": "ReviewCycle",
+      "path": "Review/Lean/ReviewCycle.lean"
+    },
+    "HoffmanReview.beta_zero": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 80,
+      "line": 78,
+      "module": "ReviewEnvelope",
+      "path": "Review/Lean/ReviewEnvelope.lean"
+    },
+    "HoffmanReview.columnAtZero": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 64,
+      "line": 59,
+      "module": "ReviewThreshold",
+      "path": "Review/Lean/ReviewThreshold.lean"
+    },
+    "HoffmanReview.commonMinimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 112,
+      "line": 107,
+      "module": "ReviewStatement",
+      "path": "Review/Lean/ReviewStatement.lean"
+    },
+    "HoffmanReview.effectiveFromSplit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 30,
+      "line": 28,
+      "module": "ReviewDerivation",
+      "path": "Review/Lean/ReviewDerivation.lean"
+    },
+    "HoffmanReview.explicit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 41,
+      "line": 33,
+      "module": "ReviewUniform",
+      "path": "Review/Lean/ReviewUniform.lean"
+    },
+    "HoffmanReview.fiveCycle": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 25,
+      "line": 19,
+      "module": "ReviewCycle",
+      "path": "Review/Lean/ReviewCycle.lean"
+    },
+    "HoffmanReview.fixedExact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 96,
+      "line": 88,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.fixedRun_eq": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 61,
+      "line": 58,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.fixedWord_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 71,
+      "line": 67,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.fromDecomposition": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 66,
+      "line": 53,
+      "module": "ReviewDerivation",
+      "path": "Review/Lean/ReviewDerivation.lean"
+    },
+    "HoffmanReview.gapTest": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 36,
+      "line": 22,
+      "module": "ReviewThreshold",
+      "path": "Review/Lean/ReviewThreshold.lean"
+    },
+    "HoffmanReview.graphComparison": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 50,
+      "line": 26,
+      "module": "ReviewGraph",
+      "path": "Review/Lean/ReviewGraph.lean"
+    },
+    "HoffmanReview.gridInertia": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 101,
+      "line": 85,
+      "module": "ReviewLocal",
+      "path": "Review/Lean/ReviewLocal.lean"
+    },
+    "HoffmanReview.hoffman": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 146,
+      "line": 136,
+      "module": "ReviewStatement",
+      "path": "Review/Lean/ReviewStatement.lean"
+    },
+    "HoffmanReview.inertia_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 117,
+      "line": 102,
+      "module": "ReviewInertia",
+      "path": "Review/Lean/ReviewInertia.lean"
+    },
+    "HoffmanReview.keepMajority_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 36,
+      "line": 30,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.linearCost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 111,
+      "line": 101,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.localFromSplit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 23,
+      "line": 20,
+      "module": "ReviewDerivation",
+      "path": "Review/Lean/ReviewDerivation.lean"
+    },
+    "HoffmanReview.localInertia": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 81,
+      "line": 67,
+      "module": "ReviewLocal",
+      "path": "Review/Lean/ReviewLocal.lean"
+    },
+    "HoffmanReview.lowerAtOne": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 59,
+      "line": 49,
+      "module": "ReviewCycle",
+      "path": "Review/Lean/ReviewCycle.lean"
+    },
+    "HoffmanReview.majorant_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 30,
+      "line": 28,
+      "module": "ReviewUniform",
+      "path": "Review/Lean/ReviewUniform.lean"
+    },
+    "HoffmanReview.minimumInGap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 56,
+      "line": 40,
+      "module": "ReviewThreshold",
+      "path": "Review/Lean/ReviewThreshold.lean"
+    },
+    "HoffmanReview.missesSomeRank": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 128,
+      "line": 115,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.negativeCount_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 27,
+      "line": 24,
+      "module": "ReviewInertia",
+      "path": "Review/Lean/ReviewInertia.lean"
+    },
+    "HoffmanReview.oneChoice": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 113,
+      "line": 104,
+      "module": "ReviewUniform",
+      "path": "Review/Lean/ReviewUniform.lean"
+    },
+    "HoffmanReview.optimum_vs_rule": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 44,
+      "line": 29,
+      "module": "ReviewCycle",
+      "path": "Review/Lean/ReviewCycle.lean"
+    },
+    "HoffmanReview.parameters_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 84,
+      "line": 81,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.pointwise_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 132,
+      "line": 115,
+      "module": "ReviewStatement",
+      "path": "Review/Lean/ReviewStatement.lean"
+    },
+    "HoffmanReview.principal_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 55,
+      "line": 49,
+      "module": "ReviewLocal",
+      "path": "Review/Lean/ReviewLocal.lean"
+    },
+    "HoffmanReview.retained_size": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 42,
+      "line": 39,
+      "module": "ReviewChoices",
+      "path": "Review/Lean/ReviewChoices.lean"
+    },
+    "HoffmanReview.sameValues": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 104,
+      "line": 65,
+      "module": "ReviewStatement",
+      "path": "Review/Lean/ReviewStatement.lean"
+    },
+    "HoffmanReview.select_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 100,
+      "line": 92,
+      "module": "ReviewUniform",
+      "path": "Review/Lean/ReviewUniform.lean"
+    },
+    "HoffmanReview.shift_from_split": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 63,
+      "line": 58,
+      "module": "ReviewLocal",
+      "path": "Review/Lean/ReviewLocal.lean"
+    },
+    "HoffmanReview.sparseSplit_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 45,
+      "line": 32,
+      "module": "ReviewLocal",
+      "path": "Review/Lean/ReviewLocal.lean"
+    },
+    "HoffmanReview.sublevel_iff_inertia": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 113,
+      "line": 105,
+      "module": "ReviewLocal",
+      "path": "Review/Lean/ReviewLocal.lean"
+    },
+    "HoffmanReview.symmetric_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 51,
+      "line": 45,
+      "module": "ReviewStatement",
+      "path": "Review/Lean/ReviewStatement.lean"
+    },
+    "HoffmanReview.witnessAt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 49,
+      "line": 34,
+      "module": "ReviewDerivation",
+      "path": "Review/Lean/ReviewDerivation.lean"
+    },
+    "HoffmanReview.word_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 51,
+      "line": 48,
+      "module": "ReviewUniform",
+      "path": "Review/Lean/ReviewUniform.lean"
+    },
+    "HoffmanRoots.byRoots": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 96,
+      "line": 38,
+      "module": "HoffmanRoots",
+      "path": "HoffmanRoots.lean"
+    },
+    "HoffmanRoots.ordered": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 33,
+      "line": 21,
+      "module": "HoffmanRoots",
+      "path": "HoffmanRoots.lean"
+    },
+    "Simultaneous.noCommon": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 115,
+      "line": 101,
+      "module": "examples.Simultaneous",
+      "path": "examples/Simultaneous.lean"
+    },
+    "Threshold.atThreshold": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 190,
+      "line": 170,
+      "module": "examples.Threshold",
+      "path": "examples/Threshold.lean"
+    },
+    "Threshold.inertia": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 125,
+      "line": 84,
+      "module": "examples.Threshold",
+      "path": "examples/Threshold.lean"
+    },
+    "Threshold.minimumTest": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 210,
+      "line": 193,
+      "module": "examples.Threshold",
+      "path": "examples/Threshold.lean"
+    },
+    "ZeroExample.columnOptimal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 28,
+      "line": 14,
+      "module": "examples.ZeroExample",
+      "path": "examples/ZeroExample.lean"
+    },
+    "ZeroExample.four": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "last": 122,
+      "line": 106,
+      "module": "examples.ZeroExample",
+      "path": "examples/ZeroExample.lean"
+    }
+  },
+  "groups": {
+    "client": {
+      "endpoints": 27,
+      "entries": 131,
+      "modules": 9,
+      "theorem_entries": 108
+    },
+    "collection": {
+      "endpoints": 0,
+      "entries": 0,
+      "modules": 1,
+      "theorem_entries": 0
+    },
+    "core": {
+      "endpoints": 60,
+      "entries": 926,
+      "modules": 55,
+      "theorem_entries": 665
+    },
+    "review": {
+      "endpoints": 63,
+      "entries": 185,
+      "modules": 13,
+      "theorem_entries": 141
+    }
+  },
+  "modules": {
+    "AllProofs": {
+      "entries": 0,
+      "imports": [
+        "HoffmanRoots",
+        "examples.Decomposition",
+        "examples.Divisibility",
+        "examples.FixedParameters",
+        "examples.GraphSwitching",
+        "examples.Simultaneous",
+        "examples.Threshold",
+        "examples.UseTheorems",
+        "examples.ZeroExample"
+      ],
+      "theorem_entries": 0
+    },
+    "GoalRoot": {
+      "entries": 0,
+      "imports": [
+        "HoffmanAnchor",
+        "HoffmanBound",
+        "HoffmanCertified",
+        "HoffmanCloud",
+        "HoffmanCompanionDefs",
+        "HoffmanCompress",
+        "HoffmanCost",
+        "HoffmanCut",
+        "HoffmanDefs",
+        "HoffmanDescent",
+        "HoffmanEAnchors",
+        "HoffmanEBase",
+        "HoffmanECloud",
+        "HoffmanEDescent",
+        "HoffmanEFitting",
+        "HoffmanEGap",
+        "HoffmanEGrid",
+        "HoffmanELocal",
+        "HoffmanEMajorant",
+        "HoffmanENewGrid",
+        "HoffmanEProgram",
+        "HoffmanERamsey",
+        "HoffmanEResult",
+        "HoffmanERetention",
+        "HoffmanERounding",
+        "HoffmanEStability",
+        "HoffmanESwitched",
+        "HoffmanETests",
+        "HoffmanETypes",
+        "HoffmanEWitness",
+        "HoffmanEffectiveDefs",
+        "HoffmanFivePolys",
+        "HoffmanFiveResult",
+        "HoffmanFiveRoots",
+        "HoffmanFrame",
+        "HoffmanLiteral",
+        "HoffmanMain",
+        "HoffmanNatBound",
+        "HoffmanObstruction",
+        "HoffmanParity",
+        "HoffmanPrincipal",
+        "HoffmanProfiles",
+        "HoffmanProgram",
+        "HoffmanProgramBound",
+        "HoffmanProject",
+        "HoffmanRamsey",
+        "HoffmanRecord",
+        "HoffmanRetention",
+        "HoffmanRound",
+        "HoffmanSelector",
+        "HoffmanSpectral",
+        "HoffmanStrict",
+        "HoffmanSwitch",
+        "HoffmanZero"
+      ],
+      "theorem_entries": 0
+    },
+    "HoffmanAnchor": {
+      "entries": 29,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 27
+    },
+    "HoffmanBound": {
+      "entries": 21,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 20
+    },
+    "HoffmanCertified": {
+      "entries": 2,
+      "imports": [
+        "HoffmanCost",
+        "HoffmanCut",
+        "HoffmanProgramBound",
+        "HoffmanRecord",
+        "HoffmanRetention"
+      ],
+      "theorem_entries": 2
+    },
+    "HoffmanCloud": {
+      "entries": 28,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 28
+    },
+    "HoffmanCompanionDefs": {
+      "entries": 28,
+      "imports": [
+        "HoffmanProgram",
+        "HoffmanSelector"
+      ],
+      "theorem_entries": 7
+    },
+    "HoffmanCompress": {
+      "entries": 36,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 32
+    },
+    "HoffmanCost": {
+      "entries": 49,
+      "imports": [
+        "HoffmanCompanionDefs"
+      ],
+      "theorem_entries": 46
+    },
+    "HoffmanCut": {
+      "entries": 27,
+      "imports": [
+        "HoffmanCompanionDefs"
+      ],
+      "theorem_entries": 26
+    },
+    "HoffmanDefs": {
+      "entries": 86,
+      "imports": [],
+      "theorem_entries": 21
+    },
+    "HoffmanDescent": {
+      "entries": 30,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 20
+    },
+    "HoffmanEAnchors": {
+      "entries": 9,
+      "imports": [
+        "HoffmanAnchor",
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 8
+    },
+    "HoffmanEBase": {
+      "entries": 3,
+      "imports": [
+        "HoffmanEffectiveDefs",
+        "HoffmanProfiles"
+      ],
+      "theorem_entries": 3
+    },
+    "HoffmanECloud": {
+      "entries": 2,
+      "imports": [
+        "HoffmanCloud",
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 2
+    },
+    "HoffmanEDescent": {
+      "entries": 7,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 6
+    },
+    "HoffmanEFitting": {
+      "entries": 2,
+      "imports": [
+        "HoffmanEffectiveDefs",
+        "HoffmanFrame",
+        "HoffmanProject"
+      ],
+      "theorem_entries": 2
+    },
+    "HoffmanEGap": {
+      "entries": 3,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 3
+    },
+    "HoffmanEGrid": {
+      "entries": 6,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 6
+    },
+    "HoffmanELocal": {
+      "entries": 1,
+      "imports": [
+        "HoffmanEAnchors",
+        "HoffmanEBase",
+        "HoffmanECloud",
+        "HoffmanEDescent",
+        "HoffmanEFitting",
+        "HoffmanEGap",
+        "HoffmanEGrid",
+        "HoffmanENewGrid",
+        "HoffmanERamsey",
+        "HoffmanERounding",
+        "HoffmanEStability",
+        "HoffmanETypes",
+        "HoffmanEWitness"
+      ],
+      "theorem_entries": 1
+    },
+    "HoffmanEMajorant": {
+      "entries": 9,
+      "imports": [
+        "HoffmanEffectiveDefs",
+        "HoffmanSpectral",
+        "HoffmanSwitch",
+        "HoffmanZero"
+      ],
+      "theorem_entries": 9
+    },
+    "HoffmanENewGrid": {
+      "entries": 8,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 8
+    },
+    "HoffmanEProgram": {
+      "entries": 2,
+      "imports": [
+        "HoffmanCertified",
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 2
+    },
+    "HoffmanERamsey": {
+      "entries": 10,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 9
+    },
+    "HoffmanEResult": {
+      "entries": 2,
+      "imports": [
+        "HoffmanEGrid",
+        "HoffmanELocal",
+        "HoffmanEMajorant",
+        "HoffmanEProgram",
+        "HoffmanERetention",
+        "HoffmanESwitched",
+        "HoffmanETests"
+      ],
+      "theorem_entries": 2
+    },
+    "HoffmanERetention": {
+      "entries": 14,
+      "imports": [
+        "HoffmanCut",
+        "HoffmanEffectiveDefs",
+        "HoffmanRecord"
+      ],
+      "theorem_entries": 13
+    },
+    "HoffmanERounding": {
+      "entries": 16,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 12
+    },
+    "HoffmanEStability": {
+      "entries": 5,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 5
+    },
+    "HoffmanESwitched": {
+      "entries": 17,
+      "imports": [
+        "HoffmanEffectiveDefs",
+        "HoffmanProfiles",
+        "HoffmanSpectral"
+      ],
+      "theorem_entries": 17
+    },
+    "HoffmanETests": {
+      "entries": 6,
+      "imports": [
+        "HoffmanCompress",
+        "HoffmanEffectiveDefs",
+        "HoffmanObstruction"
+      ],
+      "theorem_entries": 6
+    },
+    "HoffmanETypes": {
+      "entries": 3,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 3
+    },
+    "HoffmanEWitness": {
+      "entries": 26,
+      "imports": [
+        "HoffmanEffectiveDefs"
+      ],
+      "theorem_entries": 20
+    },
+    "HoffmanEffectiveDefs": {
+      "entries": 23,
+      "imports": [
+        "HoffmanCompanionDefs",
+        "HoffmanDescent",
+        "HoffmanNatBound"
+      ],
+      "theorem_entries": 2
+    },
+    "HoffmanFivePolys": {
+      "entries": 31,
+      "imports": [
+        "HoffmanCompanionDefs"
+      ],
+      "theorem_entries": 26
+    },
+    "HoffmanFiveResult": {
+      "entries": 9,
+      "imports": [
+        "HoffmanFivePolys",
+        "HoffmanFiveRoots",
+        "HoffmanSwitch"
+      ],
+      "theorem_entries": 9
+    },
+    "HoffmanFiveRoots": {
+      "entries": 14,
+      "imports": [
+        "HoffmanCompanionDefs"
+      ],
+      "theorem_entries": 14
+    },
+    "HoffmanFrame": {
+      "entries": 23,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 16
+    },
+    "HoffmanLiteral": {
+      "entries": 1,
+      "imports": [
+        "HoffmanMain"
+      ],
+      "theorem_entries": 1
+    },
+    "HoffmanMain": {
+      "entries": 6,
+      "imports": [
+        "HoffmanAnchor",
+        "HoffmanBound",
+        "HoffmanCloud",
+        "HoffmanCompress",
+        "HoffmanDescent",
+        "HoffmanFrame",
+        "HoffmanObstruction",
+        "HoffmanProfiles",
+        "HoffmanProject",
+        "HoffmanRamsey",
+        "HoffmanRound",
+        "HoffmanSelector",
+        "HoffmanSpectral",
+        "HoffmanSwitch",
+        "HoffmanZero"
+      ],
+      "theorem_entries": 6
+    },
+    "HoffmanNatBound": {
+      "entries": 38,
+      "imports": [],
+      "theorem_entries": 0
+    },
+    "HoffmanObstruction": {
+      "entries": 36,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 33
+    },
+    "HoffmanParity": {
+      "entries": 2,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 2
+    },
+    "HoffmanPrincipal": {
+      "entries": 3,
+      "imports": [
+        "HoffmanMain"
+      ],
+      "theorem_entries": 3
+    },
+    "HoffmanProfiles": {
+      "entries": 10,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 10
+    },
+    "HoffmanProgram": {
+      "entries": 46,
+      "imports": [],
+      "theorem_entries": 3
+    },
+    "HoffmanProgramBound": {
+      "entries": 14,
+      "imports": [
+        "HoffmanCompanionDefs",
+        "HoffmanMain"
+      ],
+      "theorem_entries": 13
+    },
+    "HoffmanProject": {
+      "entries": 29,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 28
+    },
+    "HoffmanRamsey": {
+      "entries": 10,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 9
+    },
+    "HoffmanRecord": {
+      "entries": 27,
+      "imports": [
+        "HoffmanCompanionDefs"
+      ],
+      "theorem_entries": 25
+    },
+    "HoffmanRetention": {
+      "entries": 15,
+      "imports": [
+        "HoffmanCompanionDefs"
+      ],
+      "theorem_entries": 14
+    },
+    "HoffmanRoots": {
+      "entries": 3,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 3
+    },
+    "HoffmanRound": {
+      "entries": 21,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 17
+    },
+    "HoffmanSelector": {
+      "entries": 43,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 32
+    },
+    "HoffmanSpectral": {
+      "entries": 12,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 11
+    },
+    "HoffmanStrict": {
+      "entries": 8,
+      "imports": [
+        "HoffmanSpectral",
+        "HoffmanSwitch"
+      ],
+      "theorem_entries": 8
+    },
+    "HoffmanSwitch": {
+      "entries": 7,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 7
+    },
+    "HoffmanZero": {
+      "entries": 11,
+      "imports": [
+        "HoffmanDefs"
+      ],
+      "theorem_entries": 10
+    },
+    "ReviewChoices": {
+      "entries": 17,
+      "imports": [
+        "HoffmanSelector",
+        "ReviewUniform",
+        "examples.FixedParameters",
+        "examples.Simultaneous"
+      ],
+      "theorem_entries": 13
+    },
+    "ReviewConstants": {
+      "entries": 51,
+      "imports": [
+        "HoffmanNatBound"
+      ],
+      "theorem_entries": 38
+    },
+    "ReviewCycle": {
+      "entries": 4,
+      "imports": [
+        "ReviewStatement",
+        "ReviewUniform",
+        "examples.UseTheorems"
+      ],
+      "theorem_entries": 4
+    },
+    "ReviewDerivation": {
+      "entries": 5,
+      "imports": [
+        "ReviewLocal",
+        "ReviewUniform"
+      ],
+      "theorem_entries": 5
+    },
+    "ReviewEnvelope": {
+      "entries": 7,
+      "imports": [
+        "HoffmanEResult",
+        "HoffmanMain"
+      ],
+      "theorem_entries": 5
+    },
+    "ReviewGraph": {
+      "entries": 3,
+      "imports": [
+        "ReviewStatement",
+        "examples.GraphSwitching"
+      ],
+      "theorem_entries": 2
+    },
+    "ReviewInertia": {
+      "entries": 7,
+      "imports": [
+        "HoffmanSpectral"
+      ],
+      "theorem_entries": 6
+    },
+    "ReviewLocal": {
+      "entries": 8,
+      "imports": [
+        "ReviewConstants",
+        "ReviewInertia",
+        "ReviewStatement",
+        "examples.Decomposition"
+      ],
+      "theorem_entries": 6
+    },
+    "ReviewRoot": {
+      "entries": 0,
+      "imports": [
+        "AllProofs",
+        "ReviewChoices",
+        "ReviewCycle",
+        "ReviewDerivation",
+        "ReviewGraph",
+        "ReviewThreshold"
+      ],
+      "theorem_entries": 0
+    },
+    "ReviewSelector": {
+      "entries": 51,
+      "imports": [
+        "HoffmanProgram"
+      ],
+      "theorem_entries": 36
+    },
+    "ReviewStatement": {
+      "entries": 10,
+      "imports": [
+        "HoffmanRoots",
+        "ReviewEnvelope"
+      ],
+      "theorem_entries": 7
+    },
+    "ReviewThreshold": {
+      "entries": 6,
+      "imports": [
+        "ReviewStatement",
+        "examples.Divisibility",
+        "examples.Threshold",
+        "examples.ZeroExample"
+      ],
+      "theorem_entries": 6
+    },
+    "ReviewUniform": {
+      "entries": 16,
+      "imports": [
+        "ReviewConstants",
+        "ReviewSelector",
+        "ReviewStatement",
+        "examples.UseTheorems"
+      ],
+      "theorem_entries": 13
+    },
+    "examples.Decomposition": {
+      "entries": 14,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 12
+    },
+    "examples.Divisibility": {
+      "entries": 3,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 3
+    },
+    "examples.FixedParameters": {
+      "entries": 30,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 20
+    },
+    "examples.GraphSwitching": {
+      "entries": 24,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 19
+    },
+    "examples.Simultaneous": {
+      "entries": 11,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 11
+    },
+    "examples.Threshold": {
+      "entries": 16,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 15
+    },
+    "examples.UseTheorems": {
+      "entries": 12,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 10
+    },
+    "examples.ZeroExample": {
+      "entries": 18,
+      "imports": [
+        "GoalRoot"
+      ],
+      "theorem_entries": 15
+    }
+  },
+  "original_recursions": {
+    "Hoffman.Alg.chooseRow": "HoffmanReview.Selector.chooseRow_eq",
+    "Hoffman.Alg.record": "HoffmanReview.Selector.record_eq",
+    "Hoffman.Alg.rounds": "HoffmanReview.Selector.rounds_eq",
+    "Hoffman.Eff.levels": "HoffmanReview.Constants.levels_eq",
+    "Hoffman.Eff.scale": "HoffmanReview.Constants.scale_eq",
+    "Hoffman.Eff.width": "HoffmanReview.Constants.width_eq",
+    "Hoffman.SelectorAux.rounds": "HoffmanReview.keepMajority_eq"
+  }
+}

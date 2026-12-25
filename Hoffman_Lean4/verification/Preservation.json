@@ -1,0 +1,274 @@
+{
+  "by_module": [
+    {
+      "declarations": 0,
+      "module": "GoalRoot"
+    },
+    {
+      "declarations": 29,
+      "module": "HoffmanAnchor"
+    },
+    {
+      "declarations": 21,
+      "module": "HoffmanBound"
+    },
+    {
+      "declarations": 2,
+      "module": "HoffmanCertified"
+    },
+    {
+      "declarations": 28,
+      "module": "HoffmanCloud"
+    },
+    {
+      "declarations": 28,
+      "module": "HoffmanCompanionDefs"
+    },
+    {
+      "declarations": 36,
+      "module": "HoffmanCompress"
+    },
+    {
+      "declarations": 49,
+      "module": "HoffmanCost"
+    },
+    {
+      "declarations": 27,
+      "module": "HoffmanCut"
+    },
+    {
+      "declarations": 86,
+      "module": "HoffmanDefs"
+    },
+    {
+      "declarations": 30,
+      "module": "HoffmanDescent"
+    },
+    {
+      "declarations": 9,
+      "module": "HoffmanEAnchors"
+    },
+    {
+      "declarations": 3,
+      "module": "HoffmanEBase"
+    },
+    {
+      "declarations": 2,
+      "module": "HoffmanECloud"
+    },
+    {
+      "declarations": 7,
+      "module": "HoffmanEDescent"
+    },
+    {
+      "declarations": 2,
+      "module": "HoffmanEFitting"
+    },
+    {
+      "declarations": 3,
+      "module": "HoffmanEGap"
+    },
+    {
+      "declarations": 6,
+      "module": "HoffmanEGrid"
+    },
+    {
+      "declarations": 1,
+      "module": "HoffmanELocal"
+    },
+    {
+      "declarations": 9,
+      "module": "HoffmanEMajorant"
+    },
+    {
+      "declarations": 8,
+      "module": "HoffmanENewGrid"
+    },
+    {
+      "declarations": 2,
+      "module": "HoffmanEProgram"
+    },
+    {
+      "declarations": 10,
+      "module": "HoffmanERamsey"
+    },
+    {
+      "declarations": 2,
+      "module": "HoffmanEResult"
+    },
+    {
+      "declarations": 14,
+      "module": "HoffmanERetention"
+    },
+    {
+      "declarations": 16,
+      "module": "HoffmanERounding"
+    },
+    {
+      "declarations": 5,
+      "module": "HoffmanEStability"
+    },
+    {
+      "declarations": 17,
+      "module": "HoffmanESwitched"
+    },
+    {
+      "declarations": 6,
+      "module": "HoffmanETests"
+    },
+    {
+      "declarations": 3,
+      "module": "HoffmanETypes"
+    },
+    {
+      "declarations": 26,
+      "module": "HoffmanEWitness"
+    },
+    {
+      "declarations": 23,
+      "module": "HoffmanEffectiveDefs"
+    },
+    {
+      "declarations": 31,
+      "module": "HoffmanFivePolys"
+    },
+    {
+      "declarations": 9,
+      "module": "HoffmanFiveResult"
+    },
+    {
+      "declarations": 14,
+      "module": "HoffmanFiveRoots"
+    },
+    {
+      "declarations": 23,
+      "module": "HoffmanFrame"
+    },
+    {
+      "declarations": 1,
+      "module": "HoffmanLiteral"
+    },
+    {
+      "declarations": 6,
+      "module": "HoffmanMain"
+    },
+    {
+      "declarations": 38,
+      "module": "HoffmanNatBound"
+    },
+    {
+      "declarations": 36,
+      "module": "HoffmanObstruction"
+    },
+    {
+      "declarations": 2,
+      "module": "HoffmanParity"
+    },
+    {
+      "declarations": 3,
+      "module": "HoffmanPrincipal"
+    },
+    {
+      "declarations": 10,
+      "module": "HoffmanProfiles"
+    },
+    {
+      "declarations": 46,
+      "module": "HoffmanProgram"
+    },
+    {
+      "declarations": 14,
+      "module": "HoffmanProgramBound"
+    },
+    {
+      "declarations": 29,
+      "module": "HoffmanProject"
+    },
+    {
+      "declarations": 10,
+      "module": "HoffmanRamsey"
+    },
+    {
+      "declarations": 27,
+      "module": "HoffmanRecord"
+    },
+    {
+      "declarations": 15,
+      "module": "HoffmanRetention"
+    },
+    {
+      "declarations": 21,
+      "module": "HoffmanRound"
+    },
+    {
+      "declarations": 43,
+      "module": "HoffmanSelector"
+    },
+    {
+      "declarations": 12,
+      "module": "HoffmanSpectral"
+    },
+    {
+      "declarations": 8,
+      "module": "HoffmanStrict"
+    },
+    {
+      "declarations": 7,
+      "module": "HoffmanSwitch"
+    },
+    {
+      "declarations": 11,
+      "module": "HoffmanZero"
+    },
+    {
+      "declarations": 3,
+      "module": "HoffmanRoots"
+    },
+    {
+      "declarations": 12,
+      "module": "examples.UseTheorems"
+    },
+    {
+      "declarations": 30,
+      "module": "examples.FixedParameters"
+    },
+    {
+      "declarations": 14,
+      "module": "examples.Decomposition"
+    },
+    {
+      "declarations": 24,
+      "module": "examples.GraphSwitching"
+    },
+    {
+      "declarations": 18,
+      "module": "examples.ZeroExample"
+    },
+    {
+      "declarations": 3,
+      "module": "examples.Divisibility"
+    },
+    {
+      "declarations": 11,
+      "module": "examples.Simultaneous"
+    },
+    {
+      "declarations": 16,
+      "module": "examples.Threshold"
+    },
+    {
+      "declarations": 0,
+      "module": "AllProofs"
+    }
+  ],
+  "comparison": "Lean.Expr.equal",
+  "definition_bodies": 269,
+  "distinct_definition_names": 269,
+  "distinct_names": 986,
+  "distinct_theorem_names": 702,
+  "modules": 65,
+  "noninternal_entries": 622,
+  "opaque_bodies": 0,
+  "proof_bodies": 773,
+  "types": 1057
+}

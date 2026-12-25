@@ -1,6 +1,6 @@
 name = "hoffman1974"
 version = "1.0.0"
-defaultTargets = ["Hoffman", "HoffmanApplications"]
+defaultTargets = ["Hoffman", "HoffmanApplications", "HoffmanReview"]
 
 [[require]]
 name = "mathlib"
@@ -10,9 +10,95 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "Hoffman"
 srcDir = "Hoffman_Lean4/Lean"
-roots = ["GoalRoot", "HoffmanAnchor", "HoffmanBound", "HoffmanCertified", "HoffmanCloud", "HoffmanCompanionDefs", "HoffmanCompress", "HoffmanCost", "HoffmanCut", "HoffmanDefs", "HoffmanDescent", "HoffmanEAnchors", "HoffmanEBase", "HoffmanECloud", "HoffmanEDescent", "HoffmanEFitting", "HoffmanEGap", "HoffmanEGrid", "HoffmanELocal", "HoffmanEMajorant", "HoffmanENewGrid", "HoffmanEProgram", "HoffmanERamsey", "HoffmanEResult", "HoffmanERetention", "HoffmanERounding", "HoffmanEStability", "HoffmanESwitched", "HoffmanETests", "HoffmanETypes", "HoffmanEWitness", "HoffmanEffectiveDefs", "HoffmanFivePolys", "HoffmanFiveResult", "HoffmanFiveRoots", "HoffmanFrame", "HoffmanLiteral", "HoffmanMain", "HoffmanNatBound", "HoffmanObstruction", "HoffmanParity", "HoffmanPrincipal", "HoffmanProfiles", "HoffmanProgram", "HoffmanProgramBound", "HoffmanProject", "HoffmanRamsey", "HoffmanRecord", "HoffmanRetention", "HoffmanRound", "HoffmanSelector", "HoffmanSpectral", "HoffmanStrict", "HoffmanSwitch", "HoffmanZero"]
+roots = [
+  "GoalRoot",
+  "HoffmanAnchor",
+  "HoffmanBound",
+  "HoffmanCertified",
+  "HoffmanCloud",
+  "HoffmanCompanionDefs",
+  "HoffmanCompress",
+  "HoffmanCost",
+  "HoffmanCut",
+  "HoffmanDefs",
+  "HoffmanDescent",
+  "HoffmanEAnchors",
+  "HoffmanEBase",
+  "HoffmanECloud",
+  "HoffmanEDescent",
+  "HoffmanEFitting",
+  "HoffmanEGap",
+  "HoffmanEGrid",
+  "HoffmanELocal",
+  "HoffmanEMajorant",
+  "HoffmanENewGrid",
+  "HoffmanEProgram",
+  "HoffmanERamsey",
+  "HoffmanEResult",
+  "HoffmanERetention",
+  "HoffmanERounding",
+  "HoffmanEStability",
+  "HoffmanESwitched",
+  "HoffmanETests",
+  "HoffmanETypes",
+  "HoffmanEWitness",
+  "HoffmanEffectiveDefs",
+  "HoffmanFivePolys",
+  "HoffmanFiveResult",
+  "HoffmanFiveRoots",
+  "HoffmanFrame",
+  "HoffmanLiteral",
+  "HoffmanMain",
+  "HoffmanNatBound",
+  "HoffmanObstruction",
+  "HoffmanParity",
+  "HoffmanPrincipal",
+  "HoffmanProfiles",
+  "HoffmanProgram",
+  "HoffmanProgramBound",
+  "HoffmanProject",
+  "HoffmanRamsey",
+  "HoffmanRecord",
+  "HoffmanRetention",
+  "HoffmanRound",
+  "HoffmanSelector",
+  "HoffmanSpectral",
+  "HoffmanStrict",
+  "HoffmanSwitch",
+  "HoffmanZero",
+]
 
 [[lean_lib]]
 name = "HoffmanApplications"
 srcDir = "Hoffman_Lean4"
-roots = ["AllProofs", "HoffmanRoots", "examples.UseTheorems", "examples.FixedParameters", "examples.Decomposition", "examples.GraphSwitching", "examples.ZeroExample", "examples.Divisibility", "examples.Simultaneous", "examples.Threshold"]
+roots = [
+  "AllProofs",
+  "HoffmanRoots",
+  "examples.UseTheorems",
+  "examples.FixedParameters",
+  "examples.Decomposition",
+  "examples.GraphSwitching",
+  "examples.ZeroExample",
+  "examples.Divisibility",
+  "examples.Simultaneous",
+  "examples.Threshold",
+]
+
+[[lean_lib]]
+name = "HoffmanReview"
+srcDir = "Hoffman_Lean4/Review/Lean"
+roots = [
+  "ReviewChoices",
+  "ReviewConstants",
+  "ReviewCycle",
+  "ReviewDerivation",
+  "ReviewEnvelope",
+  "ReviewGraph",
+  "ReviewInertia",
+  "ReviewLocal",
+  "ReviewRoot",
+  "ReviewSelector",
+  "ReviewStatement",
+  "ReviewThreshold",
+  "ReviewUniform",
+]

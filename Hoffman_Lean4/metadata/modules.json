@@ -1,0 +1,690 @@
+[
+  {
+    "name": "GoalRoot",
+    "path": "Lean/GoalRoot.lean",
+    "group": "core",
+    "endpoints": []
+  },
+  {
+    "name": "HoffmanAnchor",
+    "path": "Lean/HoffmanAnchor.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.anchors"
+    ]
+  },
+  {
+    "name": "HoffmanBound",
+    "path": "Lean/HoffmanBound.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.uniformStep",
+      "Hoffman.monotoneStep"
+    ]
+  },
+  {
+    "name": "HoffmanCertified",
+    "path": "Lean/HoffmanCertified.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Alg.certified",
+      "Hoffman.Alg.realUniform"
+    ]
+  },
+  {
+    "name": "HoffmanCloud",
+    "path": "Lean/HoffmanCloud.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.cloud"
+    ]
+  },
+  {
+    "name": "HoffmanCompanionDefs",
+    "path": "Lean/HoffmanCompanionDefs.lean",
+    "group": "core",
+    "endpoints": []
+  },
+  {
+    "name": "HoffmanCompress",
+    "path": "Lean/HoffmanCompress.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.compress"
+    ]
+  },
+  {
+    "name": "HoffmanCost",
+    "path": "Lean/HoffmanCost.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Alg.reads"
+    ]
+  },
+  {
+    "name": "HoffmanCut",
+    "path": "Lean/HoffmanCut.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Alg.cutCorrect",
+      "Hoffman.Alg.voteCorrect"
+    ]
+  },
+  {
+    "name": "HoffmanDefs",
+    "path": "Lean/HoffmanDefs.lean",
+    "group": "core",
+    "endpoints": []
+  },
+  {
+    "name": "HoffmanDescent",
+    "path": "Lean/HoffmanDescent.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.descent"
+    ]
+  },
+  {
+    "name": "HoffmanEAnchors",
+    "path": "Lean/HoffmanEAnchors.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.anchors"
+    ]
+  },
+  {
+    "name": "HoffmanEBase",
+    "path": "Lean/HoffmanEBase.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.base"
+    ]
+  },
+  {
+    "name": "HoffmanECloud",
+    "path": "Lean/HoffmanECloud.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.cloud"
+    ]
+  },
+  {
+    "name": "HoffmanEDescent",
+    "path": "Lean/HoffmanEDescent.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.inductionStep"
+    ]
+  },
+  {
+    "name": "HoffmanEFitting",
+    "path": "Lean/HoffmanEFitting.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.fitting"
+    ]
+  },
+  {
+    "name": "HoffmanEGap",
+    "path": "Lean/HoffmanEGap.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.gap"
+    ]
+  },
+  {
+    "name": "HoffmanEGrid",
+    "path": "Lean/HoffmanEGrid.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.gridFacts"
+    ]
+  },
+  {
+    "name": "HoffmanELocal",
+    "path": "Lean/HoffmanELocal.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.localGrid"
+    ]
+  },
+  {
+    "name": "HoffmanEMajorant",
+    "path": "Lean/HoffmanEMajorant.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.answerStep"
+    ]
+  },
+  {
+    "name": "HoffmanENewGrid",
+    "path": "Lean/HoffmanENewGrid.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.newGrid"
+    ]
+  },
+  {
+    "name": "HoffmanEProgram",
+    "path": "Lean/HoffmanEProgram.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.programStep"
+    ]
+  },
+  {
+    "name": "HoffmanERamsey",
+    "path": "Lean/HoffmanERamsey.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.twoColors"
+    ]
+  },
+  {
+    "name": "HoffmanEResult",
+    "path": "Lean/HoffmanEResult.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.effective",
+      "Hoffman.Eff.hoffman"
+    ]
+  },
+  {
+    "name": "HoffmanERetention",
+    "path": "Lean/HoffmanERetention.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.retained"
+    ]
+  },
+  {
+    "name": "HoffmanERounding",
+    "path": "Lean/HoffmanERounding.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.rounding"
+    ]
+  },
+  {
+    "name": "HoffmanEStability",
+    "path": "Lean/HoffmanEStability.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.stability"
+    ]
+  },
+  {
+    "name": "HoffmanESwitched",
+    "path": "Lean/HoffmanESwitched.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.switched"
+    ]
+  },
+  {
+    "name": "HoffmanETests",
+    "path": "Lean/HoffmanETests.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.patternBound",
+      "Hoffman.Eff.columnBound"
+    ]
+  },
+  {
+    "name": "HoffmanETypes",
+    "path": "Lean/HoffmanETypes.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.newTypes"
+    ]
+  },
+  {
+    "name": "HoffmanEWitness",
+    "path": "Lean/HoffmanEWitness.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Eff.witness"
+    ]
+  },
+  {
+    "name": "HoffmanEffectiveDefs",
+    "path": "Lean/HoffmanEffectiveDefs.lean",
+    "group": "core",
+    "endpoints": []
+  },
+  {
+    "name": "HoffmanFivePolys",
+    "path": "Lean/HoffmanFivePolys.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Five.polynomials"
+    ]
+  },
+  {
+    "name": "HoffmanFiveResult",
+    "path": "Lean/HoffmanFiveResult.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Five.tight"
+    ]
+  },
+  {
+    "name": "HoffmanFiveRoots",
+    "path": "Lean/HoffmanFiveRoots.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Five.spectra"
+    ]
+  },
+  {
+    "name": "HoffmanFrame",
+    "path": "Lean/HoffmanFrame.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.frame"
+    ]
+  },
+  {
+    "name": "HoffmanLiteral",
+    "path": "Lean/HoffmanLiteral.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.explicitMinimum"
+    ]
+  },
+  {
+    "name": "HoffmanMain",
+    "path": "Lean/HoffmanMain.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.localTheorem",
+      "Hoffman.uniform",
+      "Hoffman.refinement",
+      "Hoffman.hoffman",
+      "Hoffman.rankOne"
+    ]
+  },
+  {
+    "name": "HoffmanNatBound",
+    "path": "Lean/HoffmanNatBound.lean",
+    "group": "core",
+    "endpoints": []
+  },
+  {
+    "name": "HoffmanObstruction",
+    "path": "Lean/HoffmanObstruction.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.obstruction"
+    ]
+  },
+  {
+    "name": "HoffmanParity",
+    "path": "Lean/HoffmanParity.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.oddSimple"
+    ]
+  },
+  {
+    "name": "HoffmanPrincipal",
+    "path": "Lean/HoffmanPrincipal.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.principal"
+    ]
+  },
+  {
+    "name": "HoffmanProfiles",
+    "path": "Lean/HoffmanProfiles.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.profiles"
+    ]
+  },
+  {
+    "name": "HoffmanProgram",
+    "path": "Lean/HoffmanProgram.lean",
+    "group": "core",
+    "endpoints": []
+  },
+  {
+    "name": "HoffmanProgramBound",
+    "path": "Lean/HoffmanProgramBound.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Alg.fromRetention"
+    ]
+  },
+  {
+    "name": "HoffmanProject",
+    "path": "Lean/HoffmanProject.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.project"
+    ]
+  },
+  {
+    "name": "HoffmanRamsey",
+    "path": "Lean/HoffmanRamsey.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.ramsey"
+    ]
+  },
+  {
+    "name": "HoffmanRecord",
+    "path": "Lean/HoffmanRecord.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Alg.homogeneous"
+    ]
+  },
+  {
+    "name": "HoffmanRetention",
+    "path": "Lean/HoffmanRetention.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.Alg.retained"
+    ]
+  },
+  {
+    "name": "HoffmanRound",
+    "path": "Lean/HoffmanRound.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.rounding"
+    ]
+  },
+  {
+    "name": "HoffmanSelector",
+    "path": "Lean/HoffmanSelector.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.selector"
+    ]
+  },
+  {
+    "name": "HoffmanSpectral",
+    "path": "Lean/HoffmanSpectral.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.spectral"
+    ]
+  },
+  {
+    "name": "HoffmanStrict",
+    "path": "Lean/HoffmanStrict.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.updateMonotone",
+      "Hoffman.strictOdd"
+    ]
+  },
+  {
+    "name": "HoffmanSwitch",
+    "path": "Lean/HoffmanSwitch.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.switching",
+      "Hoffman.minimum"
+    ]
+  },
+  {
+    "name": "HoffmanZero",
+    "path": "Lean/HoffmanZero.lean",
+    "group": "core",
+    "endpoints": [
+      "Hoffman.zeroColumn"
+    ]
+  },
+  {
+    "name": "HoffmanRoots",
+    "path": "HoffmanRoots.lean",
+    "group": "client",
+    "endpoints": [
+      "HoffmanRoots.ordered",
+      "HoffmanRoots.byRoots"
+    ]
+  },
+  {
+    "name": "examples.UseTheorems",
+    "path": "examples/UseTheorems.lean",
+    "group": "client",
+    "endpoints": [
+      "HoffmanExamples.allIndices",
+      "HoffmanExamples.cycleInterval",
+      "HoffmanExamples.sublevel",
+      "HoffmanExamples.third",
+      "HoffmanExamples.lowerAtOne",
+      "HoffmanExamples.programAtThree"
+    ]
+  },
+  {
+    "name": "examples.FixedParameters",
+    "path": "examples/FixedParameters.lean",
+    "group": "client",
+    "endpoints": [
+      "FixedParameters.linearReads",
+      "FixedParameters.output",
+      "FixedParameters.linearSelector"
+    ]
+  },
+  {
+    "name": "examples.Decomposition",
+    "path": "examples/Decomposition.lean",
+    "group": "client",
+    "endpoints": [
+      "Decomposition.finiteAlphabet",
+      "Decomposition.onGrid",
+      "Decomposition.principalTests",
+      "Decomposition.forcesShift"
+    ]
+  },
+  {
+    "name": "examples.GraphSwitching",
+    "path": "examples/GraphSwitching.lean",
+    "group": "client",
+    "endpoints": [
+      "GraphSwitching.identity",
+      "GraphSwitching.graphBound",
+      "GraphSwitching.diagonalBounds",
+      "GraphSwitching.transfer"
+    ]
+  },
+  {
+    "name": "examples.ZeroExample",
+    "path": "examples/ZeroExample.lean",
+    "group": "client",
+    "endpoints": [
+      "ZeroExample.columnOptimal",
+      "ZeroExample.four"
+    ]
+  },
+  {
+    "name": "examples.Divisibility",
+    "path": "examples/Divisibility.lean",
+    "group": "client",
+    "endpoints": [
+      "Divisibility.integralHalf",
+      "Divisibility.strict"
+    ]
+  },
+  {
+    "name": "examples.Simultaneous",
+    "path": "examples/Simultaneous.lean",
+    "group": "client",
+    "endpoints": [
+      "Simultaneous.noCommon"
+    ]
+  },
+  {
+    "name": "examples.Threshold",
+    "path": "examples/Threshold.lean",
+    "group": "client",
+    "endpoints": [
+      "Threshold.inertia",
+      "Threshold.atThreshold",
+      "Threshold.minimumTest"
+    ]
+  },
+  {
+    "name": "AllProofs",
+    "path": "AllProofs.lean",
+    "group": "collection",
+    "endpoints": []
+  },
+  {
+    "name": "ReviewChoices",
+    "path": "Review/Lean/ReviewChoices.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.keepMajority_eq",
+      "HoffmanReview.retained_size",
+      "HoffmanReview.fixedRun_eq",
+      "HoffmanReview.fixedWord_eq",
+      "HoffmanReview.parameters_eq",
+      "HoffmanReview.fixedExact",
+      "HoffmanReview.linearCost",
+      "HoffmanReview.missesSomeRank"
+    ]
+  },
+  {
+    "name": "ReviewConstants",
+    "path": "Review/Lean/ReviewConstants.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.Constants.doubledBudget",
+      "HoffmanReview.Constants.width_eq",
+      "HoffmanReview.Constants.growth_eq",
+      "HoffmanReview.Constants.scale_eq",
+      "HoffmanReview.Constants.tests_eq",
+      "HoffmanReview.Constants.shift_eq",
+      "HoffmanReview.Constants.nextPair_eq",
+      "HoffmanReview.Constants.levels_eq",
+      "HoffmanReview.Constants.bound_eq"
+    ]
+  },
+  {
+    "name": "ReviewCycle",
+    "path": "Review/Lean/ReviewCycle.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.fiveCycle",
+      "HoffmanReview.optimum_vs_rule",
+      "HoffmanReview.lowerAtOne",
+      "HoffmanReview.beta_three"
+    ]
+  },
+  {
+    "name": "ReviewDerivation",
+    "path": "Review/Lean/ReviewDerivation.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.localFromSplit",
+      "HoffmanReview.effectiveFromSplit",
+      "HoffmanReview.witnessAt",
+      "HoffmanReview.fromDecomposition"
+    ]
+  },
+  {
+    "name": "ReviewEnvelope",
+    "path": "Review/Lean/ReviewEnvelope.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.beta_isLUB",
+      "HoffmanReview.beta_mono",
+      "HoffmanReview.beta_least",
+      "HoffmanReview.beta_le_majorant",
+      "HoffmanReview.beta_zero"
+    ]
+  },
+  {
+    "name": "ReviewGraph",
+    "path": "Review/Lean/ReviewGraph.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.graphComparison"
+    ]
+  },
+  {
+    "name": "ReviewInertia",
+    "path": "Review/Lean/ReviewInertia.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.negativeCount_eq",
+      "HoffmanReview.inertia_iff"
+    ]
+  },
+  {
+    "name": "ReviewLocal",
+    "path": "Review/Lean/ReviewLocal.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.sparseSplit_iff",
+      "HoffmanReview.principal_iff",
+      "HoffmanReview.shift_from_split",
+      "HoffmanReview.localInertia",
+      "HoffmanReview.gridInertia",
+      "HoffmanReview.sublevel_iff_inertia"
+    ]
+  },
+  {
+    "name": "ReviewRoot",
+    "path": "Review/Lean/ReviewRoot.lean",
+    "group": "review",
+    "endpoints": []
+  },
+  {
+    "name": "ReviewSelector",
+    "path": "Review/Lean/ReviewSelector.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.Selector.record_eq",
+      "HoffmanReview.Selector.start_eq",
+      "HoffmanReview.Selector.chooseRow_eq",
+      "HoffmanReview.Selector.cut_eq",
+      "HoffmanReview.Selector.rounds_eq",
+      "HoffmanReview.Selector.finish_eq",
+      "HoffmanReview.Selector.run_eq"
+    ]
+  },
+  {
+    "name": "ReviewStatement",
+    "path": "Review/Lean/ReviewStatement.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.atRank_iff",
+      "HoffmanReview.symmetric_iff",
+      "HoffmanReview.sameValues",
+      "HoffmanReview.commonMinimum",
+      "HoffmanReview.pointwise_iff",
+      "HoffmanReview.hoffman"
+    ]
+  },
+  {
+    "name": "ReviewThreshold",
+    "path": "Review/Lean/ReviewThreshold.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.gapTest",
+      "HoffmanReview.minimumInGap",
+      "HoffmanReview.columnAtZero",
+      "HoffmanReview.arithmetic"
+    ]
+  },
+  {
+    "name": "ReviewUniform",
+    "path": "Review/Lean/ReviewUniform.lean",
+    "group": "review",
+    "endpoints": [
+      "HoffmanReview.majorant_eq",
+      "HoffmanReview.explicit",
+      "HoffmanReview.word_eq",
+      "HoffmanReview.algorithm",
+      "HoffmanReview.allIndices",
+      "HoffmanReview.select_bound",
+      "HoffmanReview.oneChoice"
+    ]
+  }
+]
