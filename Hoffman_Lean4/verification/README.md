@@ -4,10 +4,18 @@
 
 The three layers of evidence answer different questions. File hashes check which sources were used. The preservation comparison checks the compiled mathematics of the original development. A fresh kernel replay checks the Lean declarations in the full import closure of the new root.
 
-The [release report](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4-verification.json) records a clean source build of the [tagged distribution](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/tag/local-lean4331-reproduction-20261225). Compare its `root_inventory_sha256` with the output of `sha256sum SHA256SUMS` at the repository root. The report is a separate release asset so it can identify every distributed file, including the earlier build record below.
+The [release report](ReleaseBuild.json) is a byte-for-byte copy of the [GitHub asset](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/download/local-lean4331-reproduction-20261225/hoffman-switching-lean4-verification.json). It covers the [tagged distribution](https://github.com/WeThinkIn/hoffman-switching-lean4/releases/tag/local-lean4331-reproduction-20261225) at [`becdbf4`](https://github.com/WeThinkIn/hoffman-switching-lean4/commit/becdbf4d2371d45b6624652613d6d63666324ba7). This run built all 78 project modules and their dependencies without network access or existing build objects. The three selector implementations agreed on all 33,916 inputs. The full comparison and replay passed.
+
+The following documentation revision adjusts the way GitHub renders formulas and adds this report to the repository. The Lean sources, dependency snapshots, executable checks and standalone reader are identical to the release. Compare the report's `root_inventory_sha256` with `sha256sum SHA256SUMS` **inside the tagged ZIP**. In a newer Git checkout, use the following commands to inspect the original inventory and review any changes.
+
+~~~sh
+git show local-lean4331-reproduction-20261225:SHA256SUMS | sha256sum
+git diff --name-status local-lean4331-reproduction-20261225 HEAD
+~~~
 
 | Record | What to inspect |
 | --- | --- |
+| [ReleaseBuild.json](ReleaseBuild.json) | Published distribution, full source build, exact comparison totals, expanded selector checks and kernel replay |
 | [ColdBuild.json](ColdBuild.json) | Toolchain, pinned revisions, input hashes, empty build directories, recompiled modules, checked examples and replay result |
 | [Preservation.json](Preservation.json) | Structural type and body comparisons for each of the 65 original modules |
 | [Declarations.json](Declarations.json) | Module imports and counts, source spans and transitive axiom dependencies for the 150 selected statements |

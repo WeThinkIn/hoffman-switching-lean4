@@ -10,10 +10,10 @@
 
 固定正整数 $i$，选出一个函数 $f_i$。此后才出现矩阵阶数 $n\ge i$、矩阵 $R$ 和实数阈值 $t$。因此 $f_i$ 不能使用 $n$、具体矩阵或某次运行结果作为额外参数。
 
-设 $R$ 是任意实对称符号矩阵，**包括对角元在内**，每个元素都属于 $\{-1,1\}$。特征值按降序排列，重根重复计入。$D$ 为对角符号矩阵，$J_n$ 为全一矩阵。目标是
+设 $R$ 是任意实对称符号矩阵，**包括对角元在内**，每个元素都属于 $\lbrace -1,1\rbrace$。特征值按降序排列，重根重复计入。记 $D$ 为对角符号矩阵，记 $J_n$ 为全一矩阵。目标是
 
 $$
-\lambda_i(R)\le t \ \Longrightarrow\
+\lambda_i(R)\le t\quad\Longrightarrow\quad
 b_i(R):=\min_D\lambda_i(DRD+J_n)\le f_i(t).
 $$
 
@@ -43,8 +43,8 @@ $$
 **先读内禀上界。** 论文式 (20) 在代码中由 [`candidates` 和 `beta`](Lean/ReviewEnvelope.lean#L19-L26) 表示。
 
 $$
-\beta_i(t)=\sup\bigl(\{0\}\cup
-\{b_i(R): n\ge i,\ R=R^{\mathsf T},\ R_{ab}\in\{-1,1\},\ \lambda_i(R)\le t\}\bigr).
+\beta_i(t)=\sup\bigl(\lbrace 0\rbrace\cup
+\lbrace b_i(R): n\ge i,\ R=R^{\mathsf T},\ R_{ab}\in\lbrace -1,1\rbrace,\ \lambda_i(R)\le t\rbrace\bigr).
 $$
 
 1. 把 $0$ 放入集合，即使某个阈值下没有合格矩阵，也能保证非空。
@@ -52,7 +52,7 @@ $$
 3. 阈值增大时集合只会扩大，所以 $\beta_i$ 非减。设 $g$ 是任一非负、非减并满足原逐点不等式的函数。若 $\lambda_i(R)\le t$，则 $b_i(R)\le g(\lambda_i(R))\le g(t)$。取上确界得到 $\beta_i(t)\le g(t)$。
 4. [`beta_least`](Lean/ReviewEnvelope.lean#L52-L63) 在函数的逐点序中形式化了这个最小性。比较对象要求非负且非减，不能省略这两个限制而仍沿用此论证。
 
-**再读显式上界。** 论文式 (18) 的 $F_i$ 见 [`majorant`](Lean/ReviewUniform.lean#L23-L30)。当 $t>0$ 时对 $0\le j\le\lceil t\rceil$ 的整数取 $B(i-1,\max(1,j))$ 的有限最大值。当 $t\le0$ 时直接取零。已证明 $0\le\beta_i(t)\le F_i(t)$，因此在非正半轴两者都为零。一般正阈值上没有断言两者相等。
+**再读显式上界。** 论文式 (18) 的 $F_i$ 见 [`majorant`](Lean/ReviewUniform.lean#L23-L30)。当 $t\gt 0$ 时对 $0\le j\le\lceil t\rceil$ 的整数取 $B(i-1,\max(1,j))$ 的有限最大值。当 $t\le0$ 时直接取零。已证明 $0\le\beta_i(t)\le F_i(t)$，因此在非正半轴两者都为零。一般正阈值上没有断言两者相等。
 
 [`witnessAt`](Lean/ReviewDerivation.lean#L34-L49) 明确写出了两段分别使用的向量。若 $\lambda_i(R)\le t\le0$，取 $R$ 的任意列即可达到所需上界。若 $\lambda_i(R)=0$，半正定秩一更新又不能降低原特征值，所以每一列都实现零这个最小值。对于严格为负的输入，这个论证只给出相应上界。
 
@@ -76,10 +76,10 @@ $$
 $$
 G=P-\sum_{j=1}^k v_jv_j^{\mathsf T}+E,
 \quad P\succeq0,\quad E=E^{\mathsf T},\quad
-|\{y:E_{xy}\ne0\}|\le D,\quad\sum_y|E_{xy}|\le c.
+|\lbrace y:E_{xy}\ne0\rbrace|\le D,\quad\sum_y|E_{xy}|\le c.
 $$
 
-[`sparseSplit_iff`](Lean/ReviewLocal.lean#L32) 把原分解换成 Mathlib 的半正定性。由误差的对称性和行绝对值和界可得 $|z^{\mathsf T}Ez|\le c\|z\|^2$。在所有 $v_j$ 的公共正交补上，$G+cI$ 的二次型非负，所以 $\nu(G+cI)\le k$。代码同时保留了行支撑大小的界。
+[`sparseSplit_iff`](Lean/ReviewLocal.lean#L32) 把原分解换成 Mathlib 的半正定性。由误差的对称性和行绝对值和界可得 $|z^{\mathsf T}Ez|\le c\lVert z\rVert^2$。在所有 $v_j$ 的公共正交补上，矩阵 $G+cI$ 的二次型非负，所以 $\nu(G+cI)\le k$。代码同时保留了行支撑大小的界。
 
 若还要复核这一分解的构造，读 [`finiteAlphabet`](../examples/Decomposition.lean#L90) 和 [`onGrid`](../examples/Decomposition.lean#L161)。基步把大型齐次类替换成代表标号，拟合半正定矩阵，再估计每一行的差异项。归纳步使用标量 Schur 补，每次消去一个负方向。有限字母表通过细化类型保持有限。网格情形的实际常数由 [`gridInertia`](Lean/ReviewLocal.lean#L85) 给出。
 
@@ -103,7 +103,7 @@ $$
 w(b,M)=\sum_{r=0}^{b}\prod_{j=0}^{r-1}(b+1-j)M_j.
 $$
 
-$w(2,1)=1+3+12=16$。取出首个因子，就能读出原递推。[`doubledBudget`](Lean/ReviewConstants.lean#L29) 保证自然数除二是精确的。另一处容易忽略的细节是 `levels` 有 $k+1$ 个位置，包含起点。$k=0$ 时也使用基步常数。
+$w(2,1)=1+3+12=16$。取出首个因子，就能读出原递推。[`doubledBudget`](Lean/ReviewConstants.lean#L29) 保证自然数除二是精确的。另一处容易忽略的细节是 `levels` 有 $k+1$ 个位置，包含起点。当 $k=0$ 时也使用基步常数。
 
 应当把这些式子用于符号推理。完整整数界增长极快，选择符号时无需计算它。有限次迭代和列表折叠仍有计算成本。仓库中的定义统计衡量阅读陈述时需要追溯的范围，不能用作性能指标。
 
@@ -121,7 +121,7 @@ $$
 G_s=\tfrac12\big((T+1)I-(D_s R D_s+J)\big)
 $$
 
-的小阶惯性检验。$G_s$ 的非对角值为 $-1$ 或 $0$。应用一类型网格结论，得到大阶情况下的 $T+1+2c$，再与小阶估计取较大者。[`fromDecomposition`](Lean/ReviewDerivation.lean#L53-L66) 从稀疏分解接回原始程序证明。
+的小阶惯性检验。矩阵 $G_s$ 的非对角值为 $-1$ 或 $0$。应用一类型网格结论，得到大阶情况下的 $T+1+2c$，再与小阶估计取较大者。[`fromDecomposition`](Lean/ReviewDerivation.lean#L53-L66) 从稀疏分解接回原始程序证明。
 
 当 $i,T$ 预先固定时，[`fixedExact`](Lean/ReviewChoices.lean#L88-L96) 给出另一套线性查询规则，系数依赖这两个参数。对于 $n\ge2$，[`missesSomeRank`](Lean/ReviewChoices.lean#L115) 证明每个符号向量都会在至少一个指标上严格劣于该指标的最小值。
 
@@ -133,7 +133,7 @@ $$
 | --- | --- |
 | 最优向量 | $(1,-1,1,-1,1)$ |
 | 最小值 | $\rho$ 为 $x^3-8x^2+8=0$ 在 $(1,2)$ 内唯一的根 |
-| 有理隔离区间 | $1.074803154045<\rho<1.074803154055$ |
+| 有理隔离区间 | $1.074803154045\lt\rho\lt 1.074803154055$ |
 | 选择规则 | 读取 15 次，输出 $(1,1,1,1,-1)$，结果为 2 |
 
 [`optimum_vs_rule`](Lean/ReviewCycle.lean#L29-L44) 把精确最优值和实际程序输出放在一起。[`lowerAtOne`](Lean/ReviewCycle.lean#L49-L59) 说明任何符合原猜想要求的函数都满足 $f_3(1)\ge\rho$。五环例子没有确定全阶的 $\beta_3(1)$。论文附录 C 的独立有限枚举不属于本 Lean 附件。

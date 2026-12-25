@@ -23,12 +23,12 @@ This repository contains the Lean 4 proof of Hoffman's switching inequality for 
 
 ## Main mathematical result
 
-Let $R=R^{\mathsf T}\in\{-1,1\}^{n\times n}$, and let $\lambda_i$ be the $i$th largest eigenvalue, with multiplicity. Write $J_n$ for the all-ones matrix. For every $i\ge1$ there is a nondecreasing $F_i:\mathbb R\to\mathbb R$ vanishing on $(-\infty,0]$ such that for every $n\ge i$ and every $t\in\mathbb R$,
+Let $R=R^{\mathsf T}\in\lbrace -1,1\rbrace^{n\times n}$, and let $\lambda_i$ denote the eigenvalue at position $i$ in nonincreasing order, counted with multiplicity. Write $J_n$ for the all-ones matrix. For every $i\ge1$ there is a nondecreasing $F_i:\mathbb R\to\mathbb R$ vanishing on $(-\infty,0]$ such that for every $n\ge i$ and every $t\in\mathbb R$,
 
 $$
 \lambda_i(R)\le t\quad\Longrightarrow\quad
 b_i(R):=\min_D\lambda_i(DRD+J_n)
-=\min_{s\in\{-1,1\}^n}\lambda_i(R+ss^{\mathsf T})
+=\min_{s\in\lbrace -1,1\rbrace^n}\lambda_i(R+ss^{\mathsf T})
 \le F_i(t).
 $$
 

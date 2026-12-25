@@ -35,17 +35,17 @@ $$
 G'=G-\delta^{-1}ww^{\mathsf T}.
 $$
 
-Completing the square on the failed test joined to another small test spends one negative direction. The two images may overlap. Refine each type by the entries against the failed test. The resulting correction is fixed for each pair of refined types, so the gap of one survives. Finally $G=G'-uu^{\mathsf T}$ with $u=\sqrt{-1/\delta}\,w$. This step preserves the error matrix.
+Completing the square on the failed test joined to another small test spends one negative direction. The two images may overlap. Refine each type by the entries against the failed test. The resulting correction is fixed for each pair of refined types, so the gap of one survives. Finally $G=G'-uu^{\mathsf T}$ with $u=\sqrt{-1/\delta}\thinspace w$. This step preserves the error matrix.
 
 See [`Hoffman.descent`](../Lean/HoffmanDescent.lean#L268-L279) for the qualitative shift, [`Hoffman.Eff.inductionStep`](../Lean/HoffmanEDescent.lean#L8-L48) for the quantitative shift, and [`Decomposition.finiteAlphabet`](../examples/Decomposition.lean#L90-L125) and [`Decomposition.onGrid`](../examples/Decomposition.lean#L161-L200) for the actual decomposition. [`localInertia`](Lean/ReviewLocal.lean#L67-L81) and [`gridInertia`](Lean/ReviewLocal.lean#L85-L101) present the result in terms of negative characteristic roots.
 
-**Use the error estimate.** If $G=P-\sum_j v_jv_j^{\mathsf T}+E$, then $P$ is PSD and symmetry with the absolute row-sum bound gives $|z^{\mathsf T}Ez|\le c\|z\|^2$. The form of $G+cI$ is nonnegative on the common orthogonal complement of the $v_j$. [`shift_from_split`](Lean/ReviewLocal.lean#L58-L63) gives $\nu(G+cI)\le k$. [`localFromSplit`](Lean/ReviewDerivation.lean#L20-L23) supplies the specific hypothesis needed by the program theorem.
+**Use the error estimate.** If $G=P-\sum_j v_jv_j^{\mathsf T}+E$, then $P$ is PSD and symmetry with the absolute row-sum bound gives $|z^{\mathsf T}Ez|\le c\lVert z\rVert^2$. The form of $G+cI$ is nonnegative on the common orthogonal complement of the $v_j$. [`shift_from_split`](Lean/ReviewLocal.lean#L58-L63) gives $\nu(G+cI)\le k$. [`localFromSplit`](Lean/ReviewDerivation.lean#L20-L23) supplies the specific hypothesis needed by the program theorem.
 
 ## 3. Understand the constants without unfolding a recursion tree
 
 The grid version uses common denominator $p$ and a bound $M$ on $p$ and all absolute numerators. The [original natural-number functions](../Lean/HoffmanNatBound.lean) can be read in [three steps](Lean/ReviewConstants.lean).
 
-1. A negative test of order at most $b$ has a bounded integer witness by [`Hoffman.Eff.witness`](../Lean/HoffmanEWitness.lean#L199-L228). Write $M_j=(2M)^{2^j}/2$. Then $M_0=M$ and $M_{j+1}=2M_j^2$. The width is the sum of prefix products $\sum_{r=0}^b\prod_{j<r}(b+1-j)M_j$. The $r=0$ term is one. See [`Constants.width_eq`](Lean/ReviewConstants.lean#L38-L51).
+1. A negative test of order at most $b$ has a bounded integer witness by [`Hoffman.Eff.witness`](../Lean/HoffmanEWitness.lean#L199-L228). Write $M_j=(2M)^{2^j}/2$. Then $M_0=M$ and $M_{j+1}=2M_j^2$. The width is the sum of prefix products $\sum_{r=0}^b\prod_{j\lt r}(b+1-j)M_j$. The $r=0$ term is one. See [`Constants.width_eq`](Lean/ReviewConstants.lean#L38-L51).
 2. Iterate one growth map from $1$. Take maxima over $d+1$ successive intervals for the test order and discrepancy cost. See [`Constants.scale_eq`](Lean/ReviewConstants.lean#L68-L73), [`Constants.tests_eq`](Lean/ReviewConstants.lean#L88-L90) and [`Constants.shift_eq`](Lean/ReviewConstants.lean#L92-L94).
 3. Set $(d_0,M_0)=(d,M)$ for a **new** path of type and grid budgets. Move to the next pair using the present test order for both coordinates. The order budget is the sum of the test orders at positions $0,\ldots,k$, and the shift is the maximum at those same positions. See [`Constants.nextPair_eq`](Lean/ReviewConstants.lean#L103-L106) and [`Constants.levels_eq`](Lean/ReviewConstants.lean#L124-L133).
 
@@ -53,7 +53,7 @@ The selector never needs these integers at runtime. The comparison [`Constants.b
 
 ## 4. Choose the signs and transfer the tests
 
-For a positive integer $T$, put $A=TI-R$ and $G_s=((T+1)I-W_s)/2$. Now $G_s$ has one type, off-diagonal entries in $\{-1,0\}$, and grid budget $(M,p)=(T+1,2)$. The grid theorem fixes $(N,c)$ without knowing $s$ or $n$.
+For a positive integer $T$, put $A=TI-R$ and $G_s=((T+1)I-W_s)/2$. Now $G_s$ has one type, off-diagonal entries in $\lbrace -1,0\rbrace$, and grid budget $(M,p)=(T+1,2)$. The grid theorem fixes $(N,c)$ without knowing $s$ or $n$.
 
 **Select.** The [program](../Lean/HoffmanProgram.lean) records heads of successively smaller lists, takes the larger record class and repeatedly restricts to a majority in a row of maximum minority count. The final votes give $s$. Positive wins a sign tie. A row tie goes to the first row in the ordering. [ReviewSelector.lean](Lean/ReviewSelector.lean) expresses the loops as finite iterates and a right fold. [`Selector.run_eq`](Lean/ReviewSelector.lean#L139-L142) equates the entire output, including repeated reads. [`Hoffman.Alg.reads`](../Lean/HoffmanCost.lean#L85-L104) proves the query bound.
 
@@ -67,7 +67,7 @@ For a positive integer $T$, put $A=TI-R$ and $G_s=((T+1)I-W_s)/2$. Now $G_s$ has
 
 Conjugation identifies the candidate sets by [`sameValues`](Lean/ReviewStatement.lean#L65-L104). Finiteness and nonemptiness give the two least elements in [`commonMinimum`](Lean/ReviewStatement.lean#L107-L112).
 
-For $t>0$, take $T=\lceil t\rceil$ and include its bound in the finite maximum in [`majorant`](Lean/ReviewUniform.lean#L21-L30). For $t\le0$, choose a column $v=Re_j$ and define $Lz=z+(v^{\mathsf T}z)e_j$. Then
+For $t\gt 0$, take $T=\lceil t\rceil$ and include its bound in the finite maximum in [`majorant`](Lean/ReviewUniform.lean#L21-L30). For $t\le0$, choose a column $v=Re_j$ and define $Lz=z+(v^{\mathsf T}z)e_j$. Then
 
 $$
 q_R(Lz)=q_{R+vv^{\mathsf T}}(z)+(1+R_{jj})(v^{\mathsf T}z)^2.

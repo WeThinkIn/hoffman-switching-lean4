@@ -26,13 +26,13 @@ The original `eig` is a total function, which is convenient when defining global
 **The intrinsic envelope.** Write
 
 $$
-\beta_i(t)=\sup\bigl(\{0\}\cup
-\{b_i(R): n\ge i,\ R=R^{\mathsf T},\ R_{ab}\in\{-1,1\},\ \lambda_i(R)\le t\}\bigr).
+\beta_i(t)=\sup\bigl(\lbrace 0\rbrace\cup
+\lbrace b_i(R): n\ge i,\ R=R^{\mathsf T},\ R_{ab}\in\lbrace -1,1\rbrace,\ \lambda_i(R)\le t\rbrace\bigr).
 $$
 
 The added zero handles an empty sublevel set. The qualitative [`Hoffman.refinement`](Lean/HoffmanMain.lean#L44) gives a uniform upper bound for this set. Thus [`beta_isLUB`](Review/Lean/ReviewEnvelope.lean#L32) supplies the missing boundedness and least-upper-bound property over the reals. Nested sublevel sets imply monotonicity. For any nonnegative, nondecreasing pointwise answer $g$, every member of the set is at most $g(t)$. The resulting [`beta_least`](Review/Lean/ReviewEnvelope.lean#L52-L63) compares functions in pointwise order.
 
-**The explicit envelope.** For $t>0$ the paper takes a finite maximum over $0\le j\le\lceil t\rceil$ of $B(i-1,\max(1,j))$. On $t\le0$ it takes zero. See [`majorant`](Review/Lean/ReviewUniform.lean#L23) and its equality with the original function. The two envelopes satisfy $0\le\beta_i(t)\le F_i(t)$. Their equality on the nonpositive half-line follows by squeezing. No assertion of equality on the positive half-line is made.
+**The explicit envelope.** For $t\gt 0$ the paper takes a finite maximum over $0\le j\le\lceil t\rceil$ of $B(i-1,\max(1,j))$. On $t\le0$ it takes zero. See [`majorant`](Review/Lean/ReviewUniform.lean#L23) and its equality with the original function. The two envelopes satisfy $0\le\beta_i(t)\le F_i(t)$. Their equality on the nonpositive half-line follows by squeezing. No assertion of equality on the positive half-line is made.
 
 [`witnessAt`](Review/Lean/ReviewDerivation.lean#L34-L49) identifies the vector used on each branch. At $t\le0$, any column of $R$ works. If $\lambda_i(R)=0$, every column is a minimizer. At positive thresholds the selection rule suffices. The order-four [`ZeroExample.four`](examples/ZeroExample.lean#L106) has $\lambda_1(R)=b_1(R)=0$, while the selected word gives 4. This explains the two branches.
 
@@ -58,10 +58,10 @@ The conclusion has the form
 $$
 G=P-\sum_{j=1}^{k}v_jv_j^{\mathsf T}+E,\qquad
 P\succeq0,\quad E=E^{\mathsf T},\quad
-|\{y:E_{xy}\ne0\}|\le D,\quad \sum_y |E_{xy}|\le c.
+|\lbrace y:E_{xy}\ne0\rbrace|\le D,\quad \sum_y |E_{xy}|\le c.
 $$
 
-The row sum gives $|z^{\mathsf T}Ez|\le c\|z\|^2$ by symmetry. On the orthogonal complement of the $v_j$, the shifted matrix $G+cI$ is PSD. This proves $\nu(G+cI)\le k$. The separate support estimate is retained in the statement. [`gridInertia`](Review/Lean/ReviewLocal.lean#L85-L101) uses explicit constants when all entries have a common denominator and bounded numerators.
+The row sum gives $|z^{\mathsf T}Ez|\le c\lVert z\rVert^2$ by symmetry. On the orthogonal complement of the $v_j$, the shifted matrix $G+cI$ is PSD. This proves $\nu(G+cI)\le k$. The separate support estimate is retained in the statement. [`gridInertia`](Review/Lean/ReviewLocal.lean#L85-L101) uses explicit constants when all entries have a common denominator and bounded numerators.
 
 To follow the construction itself, start at [`finiteAlphabet`](examples/Decomposition.lean#L90). The base case fits large homogeneous classes by a PSD matrix and bounds discrepancies. The step removes a negative direction by a scalar Schur complement. The type includes entries against the test coordinates. This keeps the new alphabet and number of types finite. See [the module map](Review/ProofSummary.md) for the base lemmas and the grid version.
 
@@ -83,7 +83,7 @@ On $R=J_5-2A(C_5)$ one has $\lambda_3(R)=1$. The alternating word $(1,-1,1,-1,1)
 
 $$
 b_3(R)=\rho,\qquad \rho^3-8\rho^2+8=0,\qquad
-1.074803154045<\rho<1.074803154055.
+1.074803154045\lt\rho\lt 1.074803154055.
 $$
 
 The program returns $(1,1,1,1,-1)$ in 15 reads and gives 2. See [the complete comparison](Review/Lean/ReviewCycle.lean#L29-L44) and [the exact Python calculation](cycle.py). Therefore $f_3(1)\ge\rho$ even without regularity assumptions. The value of $\beta_3(1)$ over all orders is not determined by this example.
