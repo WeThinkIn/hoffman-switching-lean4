@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Compare the Lean CLI with a direct loop-and-maximum reading of the selection rule."""
+"""Compare the two Lean selectors with a direct loop-and-maximum implementation."""
 
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 from pathlib import Path
@@ -11,7 +12,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-COMMAND = ["lake", "env", "lean", "--run", "Hoffman_Lean4/Select.lean"]
+LEAN = ["lake", "env", "lean", "--run"]
+COMMAND = LEAN + ["Hoffman_Lean4/Select.lean"]
+READABLE = LEAN + ["Hoffman_Lean4/tests/ReadableBatch.lean"]
 
 
 def reference(matrix):
@@ -59,30 +62,38 @@ def symmetric(n, bits):
     return rows
 
 
-def cases():
-    for n in range(1, 5):
+def cases(limit=4):
+    for n in range(1, limit + 1):
         for bits in itertools.product((-1, 1), repeat=n * (n + 1) // 2):
             yield symmetric(n, bits)
     rng = random.Random(1974)
     for n in (5, 7, 8, 15, 16, 31, 32, 63, 64, 127, 128):
+        if n <= limit:
+            continue
         yield symmetric(n, itertools.repeat(1))
         yield symmetric(n, itertools.repeat(-1))
         for _ in range(3):
             yield symmetric(n, (rng.choice((-1, 1)) for _ in range(n * (n + 1) // 2)))
 
 
-def compare():
-    inputs = list(cases())
-    result = subprocess.run(COMMAND + ["--batch"], cwd=ROOT, check=True,
-                            input=json.dumps(inputs, separators=(",", ":")),
-                            capture_output=True, text=True)
-    outputs = json.loads(result.stdout)
-    if len(outputs) != len(inputs):
+def batch(command, data):
+    result = subprocess.run(command, cwd=ROOT, input=data, capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError(f"Batch failed: {result.stderr}\n{result.stdout[:1000]}")
+    return json.loads(result.stdout)
+
+
+def compare(limit=4):
+    inputs = list(cases(limit))
+    data = json.dumps(inputs, separators=(",", ":"))
+    original = batch(COMMAND + ["--batch"], data)
+    readable = batch(READABLE, data)
+    if not len(original) == len(readable) == len(inputs):
         raise ValueError("Incomplete batch result")
-    for j, (a, got) in enumerate(zip(inputs, outputs)):
+    for j, (a, old, new) in enumerate(zip(inputs, original, readable)):
         want = reference(a)
-        if got != want or got["queries"] > 12 * len(a) * len(a).bit_length():
-            raise ValueError(f"Case {j} of order {len(a)}: expected {want}, received {got}")
+        if old != want or new != want or want["queries"] > 12 * len(a) * len(a).bit_length():
+            raise ValueError(f"Case {j} of order {len(a)}: Python {want}, original {old}, review {new}")
     invalid = [([], "positive order"), ([[1, 1]], "square"),
                ([[0]], "only -1 and 1"), ([[1, -1], [1, 1]], "symmetric")]
     for a, reason in invalid:
@@ -90,13 +101,18 @@ def compare():
                                   capture_output=True, text=True)
         if response.returncode != 1 or reason not in response.stderr:
             raise ValueError(f"Missing rejection of {a}: {response.stderr}")
-    return {"exhaustive_orders_1_to_4": sum(len(a) <= 4 for a in inputs),
-            "larger_examples": sum(len(a) > 4 for a in inputs),
+    return {f"exhaustive_orders_1_to_{limit}": sum(len(a) <= limit for a in inputs),
+            "larger_examples": sum(len(a) > limit for a in inputs),
+            "implementations": ["original_lean", "reading_lean", "python"],
             "invalid_inputs_rejected": len(invalid)}
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--through-five", action="store_true",
+                        help="Include all 32,768 symmetric sign matrices of order 5")
+    args = parser.parse_args()
     try:
-        print(json.dumps(compare(), sort_keys=True))
+        print(json.dumps(compare(5 if args.through_five else 4), sort_keys=True))
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         sys.exit(str(exc))

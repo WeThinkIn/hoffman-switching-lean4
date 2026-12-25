@@ -64,7 +64,8 @@ details{border-top:1px solid var(--line);padding-bottom:3px}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
 .chips button{max-width:100%;border:1px solid #c6d8d5;border-radius:6px;padding:5px 9px;color:var(--green);font:12.5px/1.6 var(--mono);background:#f9fcfb;overflow-wrap:anywhere}
 .chips button:hover{border-color:var(--green);background:#edf5f2}
-#foot{font-size:13px;color:var(--muted);padding-block:24px 35px}
+footer{font-size:13px;color:var(--muted);padding-block:24px 35px}
+footer details{margin-top:13px}footer pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:15px}aside{position:static}#hits{max-height:170px}.filters{display:grid;grid-template-columns:minmax(0,1fr) 155px;gap:8px;padding:11px}select{margin:0}.feedback{grid-column:1 / -1;margin:0 4px}.intro{display:block;padding-block:15px}.formula{margin-top:7px}.head{flex-wrap:wrap}.brand{font-size:18px}#route{padding-bottom:12px}#route button{padding:6px 9px;font-size:13px}.line .ln{margin-right:7px;padding-right:7px;width:3em}pre{font-size:12.5px}}
 @media(max-width:480px){.head{gap:12px}.brand{font-size:17px}.brand b{margin-right:6px;font-size:11px}.wrap{padding-inline:12px}.filters{grid-template-columns:minmax(0,1fr) 110px}.formula{font-size:20px}.intro p{font-size:13px}#q,select{font-size:13px;padding-inline:6px}#hits{max-height:130px}.loc{font-size:11px}article{padding:15px}}
 @media print{aside,#route,nav,.codehead button{display:none}.layout{display:block}pre{white-space:pre-wrap;max-height:none;font-size:9pt}.line{min-width:0;overflow-wrap:anywhere}.head{color:#123744}.brand b{color:#123744}article{border:none;padding:0}}
@@ -88,7 +89,7 @@ details{border-top:1px solid var(--line);padding-bottom:3px}
 </aside>
 <article id="entry" aria-live="polite"><noscript>This local reader requires JavaScript. See THEOREM_INDEX.md for direct source links. 离线阅读页需要启用 JavaScript，也可浏览仓库的 THEOREM_INDEX.md。</noscript></article>
 </div>
-<footer id="foot"></footer>
+<footer><div id="foot"></div><details><summary id="terms"></summary><pre id="license"></pre></details></footer>
 </main>
 <script id="data" type="application/json">__HOFFMAN_CONTENT__</script>
 <script>
@@ -207,6 +208,8 @@ function init(){
  $('q').placeholder=tr('搜索名称、内容或编号，如 T3','Search names, text or T3');$('q').setAttribute('aria-label',$('q').placeholder);
  $('clear').textContent=tr('清除筛选','Clear filters');$('scope').setAttribute('aria-label',tr('筛选范围','Scope'));
  $('foot').textContent=tr('本页展示已检查的源码与依赖关系。切换到 Lean 环境可独立复现证明。外部链接指向 Zenodo 预印本。','This view displays checked source and references. Use the Lean project to replay the proofs. The external link opens the Zenodo preprint.');
+ $('terms').textContent=tr('项目代码许可 · Apache-2.0','Project code license · Apache-2.0');
+ $('license').textContent=data.license;
  const prev=$('scope').value||'any';$('scope').innerHTML=Object.keys(groups).map(k=>'<option value="'+k+'">'+group(k)+'</option>').join('');$('scope').value=prev;
  $('route').innerHTML=route.map(([ref,zh,en,n])=>btn(n,'<small>'+ref+'</small>'+tr(zh,en))).join('');bind($('route'));hits();render();
 }

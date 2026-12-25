@@ -147,4 +147,12 @@ python3 -B Hoffman_Lean4/scripts/reproduce.py --offline --fresh
 
 第一条检查原附件、分层清单和依赖包。第二条恢复锁定源码，编译全项目，核对类型、公理与阅读索引，独立重编译原附件并比对证明体，运行示例，最后重放整个内核导入范围。已构建的目录会复用可用构建结果。需要从零编译时，使用新解压的目录。
 
+如需单独复核选择器，在完成构建后运行
+
+~~~sh
+python3 -B Hoffman_Lean4/tests/selector.py --through-five
+~~~
+
+这项检查穷举一至五阶全部 33,866 个对称符号矩阵，另测 50 个更大的矩阵。它逐一比对原 Lean 程序、有限迭代版和独立 Python 实现的输出次序与精确查询次数。任意阶结论由 [`run_eq`](Lean/ReviewSelector.lean#L139-L142) 等定理保证。
+
 不安装 Lean 时，可以下载 [Reader.html](Reader.html) 在本地浏览器中打开，按论文编号、中文关键词或 Lean 名称检索。展开“对照”可在同一页查阅原定义、有限写法和等式证明。阅读页提供 16 组定义对照和 7 组定理对照。选择“模块”还能逐行查看未单独列为公开定理的辅助证明。浏览器只负责阅读，内核验证以 [复现指南](../REPRODUCE.md) 和 [实际验证记录](../verification/README.md) 为准。

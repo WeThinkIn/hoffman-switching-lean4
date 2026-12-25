@@ -1,6 +1,7 @@
 # Hoffman's switching problem for symmetric sign matrices
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25594660.svg)](https://doi.org/10.5281/zenodo.25594660)
+[![License Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-395167)](LICENSE)
 [![Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-224765)](lean-toolchain)
 [![Mathlib v4.33.1](https://img.shields.io/badge/Mathlib-v4.33.1-11695b)](lake-manifest.json)
 
@@ -73,4 +74,6 @@ The preprint byline is **ZhiPeng Liu, Jue Ding**. The [Zenodo record](https://ze
 
 The preprint describes the use of AI tools. Codex assisted with the review edition and verification tooling. Kernel checks concern the encoded claims. Mathematical interpretation, attribution and historical priority remain subjects for human review.
 
-See the [rights notice](LICENSE), [upstream licenses](Hoffman_Lean4/dependencies/README.md) and [contribution guidance](CONTRIBUTING.md).
+## License
+
+The project's Lean sources, review materials and verification tools are licensed under the [Apache License 2.0](LICENSE). Third-party sources retain their [upstream licenses](Hoffman_Lean4/dependencies/README.md). The [Zenodo preprint](https://zenodo.org/records/25594660) has its own license. See [CONTRIBUTING.md](CONTRIBUTING.md) for review and contribution guidance.

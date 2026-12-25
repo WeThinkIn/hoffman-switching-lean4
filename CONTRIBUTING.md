@@ -1,6 +1,6 @@
 # Reviewing or changing this development
 
-[Project overview](README.md) · [Reproduction](Hoffman_Lean4/REPRODUCE.md) · [Source correspondence](Hoffman_Lean4/metadata/README.md) · [Rights notice](LICENSE)
+[Project overview](README.md) · [Reproduction](Hoffman_Lean4/REPRODUCE.md) · [Source correspondence](Hoffman_Lean4/metadata/README.md) · [Apache-2.0](LICENSE)
 
 Mathematical reviews are particularly useful when they point to a precise Lean declaration, a quantifier or a discrepancy with the [versioned preprint](https://zenodo.org/records/25594660). Include the paper number, the commit being read and a short example whenever possible. For a build problem, include the platform, compiler version, command, first relevant error and whether a fresh directory was used. Remove private paths and account details from logs.
 
@@ -37,4 +37,4 @@ The reader exporter creates a new file. Use a fresh destination each time. The c
 
 For mathematical changes, update the module inventory, probes and descriptions to reflect their actual scope. Recompute and review [declaration records](Hoffman_Lean4/verification/README.md) and the [statement graph](Hoffman_Lean4/Review/scripts/DEFINITION_METRIC.md) from the new Lean environment. A prior verification report remains evidence for its own inputs. Preserve the baseline proof archive and label any new verification scope explicitly.
 
-The paper is cited by DOI. Keep manuscript files outside the code distribution. Preserve upstream licenses and notices when changing dependencies. Describe any assistance used to produce mathematical claims so a reviewer can assess the work independently.
+Project code is distributed under the [Apache License 2.0](LICENSE). The paper is cited by DOI. Keep manuscript files outside the code distribution. Preserve upstream licenses and notices when changing dependencies. Describe any assistance used to produce mathematical claims so a reviewer can assess the work independently.

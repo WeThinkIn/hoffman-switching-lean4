@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "scripts"))
 
 from build_indices import annotations
-from proof_data import P, inventory, modules, read_json, require
+from proof_data import P, ROOT, inventory, modules, read_json, require
 
 
 def comparisons(names, defs, recursions):
@@ -71,6 +71,7 @@ def payload():
                          "theorems": m["endpoints"],
                          "definitions": sorted(n for n, d in defs.items() if d["path"] == path)}
     return {"theorems": names, "definitions": defs, "sources": sources, "library": library,
+            "license": (ROOT / "LICENSE").read_text(encoding="utf-8"),
             "recursions": info["original_recursions"],
             "comparisons": comparisons(names, defs, info["original_recursions"])}
 

@@ -6,7 +6,8 @@ project:
     a simultaneous rule with an explicit query bound and a finite-alphabet
     theorem on local inertia and sparse error.
   authors: ["ZhiPeng Liu", "Jue Ding"]
-  rights: LICENSE
+  license: "Apache-2.0"
+  license_file: LICENSE
 classification:
   subjects: ["spectral graph theory", "linear algebra", "formalized mathematics"]
 sources:

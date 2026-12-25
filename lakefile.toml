@@ -1,5 +1,6 @@
 name = "hoffman1974"
 version = "1.0.0"
+license = "Apache-2.0"
 defaultTargets = ["Hoffman", "HoffmanApplications", "HoffmanReview"]
 
 [[require]]

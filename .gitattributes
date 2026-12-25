@@ -3,3 +3,9 @@
 *.zip binary linguist-vendored
 Hoffman_Lean4/dependencies/licenses/* -text linguist-vendored
 *.lean linguist-language=Lean
+Hoffman_Lean4/Review/Reader.html linguist-generated
+Hoffman_Lean4/Review/metadata/reading.json linguist-generated
+Hoffman_Lean4/Review/verification/*.json linguist-generated
+Hoffman_Lean4/verification/*.json linguist-generated
+Hoffman_Lean4/Review/DEFINITION_INDEX.md linguist-generated
+Hoffman_Lean4/THEOREM_INDEX.md linguist-generated

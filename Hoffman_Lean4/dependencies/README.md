@@ -16,7 +16,7 @@ The nine projects below supply the third-party dependency graph of Mathlib v4.33
 | [batteries](https://github.com/leanprover-community/batteries/tree/4488d40d070b9700d4d5a6aa342f0d40c31b2a2d) | `4488d40d070b9700d4d5a6aa342f0d40c31b2a2d` | [Apache-2.0](licenses/batteries.txt) |
 | [Cli](https://github.com/leanprover/lean4-cli/tree/6130a47896ce867c6a4a55373441e59e565bad0f) | `6130a47896ce867c6a4a55373441e59e565bad0f` | [MIT](licenses/Cli.txt) |
 
-These are original, unmodified upstream Git objects. Each pack contains its single pinned commit and complete file tree. The previous commit history, machine-specific Git configuration, dependency build directories and Lean object caches are omitted. The [licenses](licenses/) are byte copies of the corresponding upstream root license files. Additional notices in upstream source trees are preserved. The repository's [rights notice](../../LICENSE) applies separately to project materials.
+These are original, unmodified upstream Git objects. Each pack contains its single pinned commit and complete file tree. The previous commit history, machine-specific Git configuration, dependency build directories and Lean object caches are omitted. The [licenses](licenses/) are byte copies of the corresponding upstream root license files. Additional notices in upstream source trees are preserved. The repository's own code is distributed under the [Apache License 2.0](../../LICENSE).
 
 ## Restore and inspect
 

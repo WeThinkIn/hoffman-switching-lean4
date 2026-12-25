@@ -35,10 +35,10 @@ To isolate the numerical identities and the selector, run
 lake env lean Hoffman_Lean4/Review/Lean/ReviewConstants.lean
 lake env lean Hoffman_Lean4/Review/Lean/ReviewSelector.lean
 lake env lean Hoffman_Lean4/tests/Finite.lean
-python3 -B Hoffman_Lean4/tests/selector.py
+python3 -B Hoffman_Lean4/tests/selector.py --through-five
 ~~~
 
-The finite checks cover the empty product, empty active lists, the tie rules, the five-cycle and a branch that performs no queries. The tests can be read separately from the proofs of the universal identities.
+The finite checks cover the empty product, empty active lists, the tie rules, the five-cycle and a branch that performs no queries. The last command compares the original program, the finite-iteration version and the Python implementation on all orders through five, plus 50 larger samples. The tests can be read separately from the proofs of the universal identities.
 
 ## Inspect the generated material
 

@@ -3,6 +3,7 @@ message: >-
   Please cite the Zenodo preprint for the mathematics. When reporting
   a verification run, also identify the repository commit and Lean version.
 type: software
+license: Apache-2.0
 title: "Hoffman's switching problem for symmetric sign matrices in Lean 4"
 authors:
   - family-names: Liu

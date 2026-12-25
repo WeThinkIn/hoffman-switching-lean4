@@ -16,4 +16,4 @@ It contains its own `README.md`, `verify.py`, `lakefile.toml`, toolchain, Lake m
 - [Verify the repository or independently run the archived supplement](../REPRODUCE.md)
 - [Inspect the recorded scope](../verification/README.md)
 
-The preprint's reuse terms and those of the third-party packages are independent of any software license for the original supplement. See the [rights notice](../../LICENSE).
+This repository distributes the project's code under the [Apache License 2.0](../../LICENSE), including the preserved Lean supplement. The archive retains its original bytes. The preprint and third-party packages have their own terms.

@@ -96,6 +96,19 @@ class ReadingMaterial(unittest.TestCase):
                     start, end = int(part[1]), int(part[2] or part[1])
                     self.assertTrue(1 <= start <= end <= len(dest.read_bytes().splitlines()), reason)
 
+    def test_license_and_citation(self):
+        self.assertEqual(digest(ROOT / "LICENSE"),
+                         "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1")
+        cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        metadata = (ROOT / "formalization.yaml").read_text(encoding="utf-8")
+        lake = (ROOT / "lakefile.toml").read_text(encoding="utf-8")
+        self.assertIn("license: Apache-2.0", cff.split("preferred-citation:")[0])
+        self.assertIn('license: "Apache-2.0"', metadata)
+        self.assertIn('license = "Apache-2.0"', lake)
+        for text in [cff, metadata, (ROOT / "README.md").read_text(encoding="utf-8")]:
+            self.assertIn("https://zenodo.org/records/25594660", text)
+            self.assertIn("10.5281/zenodo.25594660", text)
+
     def test_distribution_layout(self):
         self.assertEqual({name for name in self.table if name.lower().endswith(".zip")},
                          {ARCHIVE.relative_to(ROOT).as_posix()})

@@ -89,7 +89,7 @@ def audit(mods, env):
     return records, info, graph
 
 
-def examples(env):
+def examples(env, extended):
     note("Checking downstream contracts, integer identities, exact cycle and threshold tests…")
     run_lean("tests/Contracts.lean", env)
     small = run_lean("tests/Finite.lean", env)
@@ -105,10 +105,15 @@ def examples(env):
     large = json.loads(run_lean("IndexedExample.lean", env, "--run"))
     require(large == {"allSignsPositive": True, "n": 32768, "outputLength": 32768,
                       "queries": 1769479}, "Large indexed example failed")
-    batch = json.loads(command(sys.executable, "-B", PROJECT + "tests/selector.py", env=env))
-    require(batch == {"exhaustive_orders_1_to_4": 1098, "invalid_inputs_rejected": 4,
-                      "larger_examples": 55}, "Incomplete executable coverage")
-    note("  Lean selector agrees with the direct implementation on 1,153 matrices.")
+    limit, larger = (5, 50) if extended else (4, 55)
+    total = sum(2 ** (n * (n + 1) // 2) for n in range(1, limit + 1))
+    flags = ["--through-five"] if extended else []
+    batch = json.loads(command(sys.executable, "-B", PROJECT + "tests/selector.py", *flags, env=env))
+    require(batch == {f"exhaustive_orders_1_to_{limit}": total, "invalid_inputs_rejected": 4,
+                      "larger_examples": larger,
+                      "implementations": ["original_lean", "reading_lean", "python"]},
+            "Incomplete executable coverage")
+    note(f"  Both Lean selectors agree with Python on {total + larger:,} matrices.")
     return {"five_cycle": cycle, "indexed_example": large, "selector_cross_checks": batch}
 
 
@@ -154,7 +159,7 @@ def verify(args):
         require(compare(args.workers) == read_json(P / "verification/Preservation.json"),
                 "The original declaration comparison changed")
         note("  65 original modules, 1,057 types, 269 definitions and 773 theorem bodies matched.")
-    outputs = examples(env)
+    outputs = examples(env, args.fresh)
     if args.fresh:
         note("Replaying ReviewRoot and its full import closure in a fresh kernel…")
         replay = command("lake", "env", "leanchecker", "--fresh", "--verbose", "ReviewRoot",

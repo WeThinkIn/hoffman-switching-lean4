@@ -77,6 +77,7 @@ lake env lean Hoffman_Lean4/examples/BoundParts.lean
 python3 -B Hoffman_Lean4/cycle.py
 python3 -B Hoffman_Lean4/threshold.py
 python3 -B Hoffman_Lean4/tests/selector.py
+python3 -B Hoffman_Lean4/tests/selector.py --through-five
 ~~~
 
 The first command accepts a JSON square array of integer signs with positive order and symmetric entries. Add `--batch` after `Select.lean` to pass an array of such matrices. The five-cycle output, up to key order, is
@@ -88,6 +89,17 @@ The first command accepts a JSON square array of integer signs with positive ord
 The selected signs give third eigenvalue 2. The optimum signs `[1,-1,1,-1,1]` give a value strictly between 1.074803154045 and 1.074803154055. The two Python scripts use integer polynomials and rational arithmetic to check the cycle and the singular threshold criterion. For the 32 vectors, the counts at 1, the two isolating endpoints and 2 are respectively 0, 0, 10 and 30.
 
 The indexed example constructs the entries by a function at order 32,768. It returns all positive signs in 1,769,479 queries. The bound counts calls to the Boolean entry function, including repeats. Dense input validation, JSON handling and elapsed time are outside the model. `BoundParts.lean` evaluates only small parts of the integer estimates. The selector works without evaluating the rapidly growing bound.
+
+The last two commands compare three implementations, the [original program](Select.lean), the [finite-iteration version](tests/ReadableBatch.lean) and an independent Python implementation. The smaller run covers all 1,098 symmetric sign matrices of orders 1–4 and 55 larger inputs. The `--through-five` option adds all $2^{15}$ order-five matrices to the exhaustive part and uses 50 larger cases. Both commands check the rejection of four invalid inputs by the original CLI. The extended comparison is included with `--fresh`.
+
+**Optional control experiments.** After building, use the following commands to test the verifier itself.
+
+~~~sh
+python3 -B Hoffman_Lean4/tests/test_reproduction.py -v
+python3 -B Hoffman_Lean4/tests/test_preservation.py -v
+~~~
+
+The first suite is included in the inventory checks. The second compiles valid variants of original declarations in temporary directories to verify that the structural comparison detects changes even when the type still elaborates and the mathematical result is unaffected.
 
 ## 5. Reproduce Appendix B exactly as distributed
 
